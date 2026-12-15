@@ -41,7 +41,7 @@ npm run preview
 
 All administrator pages stay in a **single flat `school/` folder**. Each HTML file is a real Vite entry point.
 
-- `/` — sign-in page (`index.html`)
+- `/` — sign-in page (`index.html`) with demo role-based routing (Administrator / Headteacher)
 - `/school/dashboard.html` — school overview
 - `/school/students.html` — students, filters and fee balances
 - `/school/guardians.html` — guardians linked to students
@@ -75,6 +75,10 @@ The pattern is intentional:
 │   ├── school-profile.html
 │   ├── academic-years.html
 │   ├── academics.html
+│   └── ...
+├── headteacher/                  # Flat headteacher HTML pages
+│   ├── dashboard.html
+│   ├── students.html
 │   └── ...
 ├── src/
 │   ├── css/
@@ -217,8 +221,9 @@ Ziva Edu is one school system with role-based portals. Each user signs in with a
 7. Finance — basic directory present
 8. Timetable and communications — basic directories present
 9. User management and settings — basic directory present
-10. Headteacher, teacher, bursar, parent and student portals — pending
-11. Ziva Super Admin platform portal — pending
+10. Headteacher portal — demo portal added (dashboard, students, guardians, staff, academics, attendance, timetable, exams, results, communications)
+11. Teacher, bursar, parent and student portals — pending
+12. Ziva Super Admin platform portal — pending
 
 ## Database / API baseline
 

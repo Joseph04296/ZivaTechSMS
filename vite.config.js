@@ -18,6 +18,19 @@ const schoolPages = [
   'settings',
 ];
 
+const headteacherPages = [
+  'dashboard',
+  'students',
+  'guardians',
+  'staff',
+  'academics',
+  'attendance',
+  'timetable',
+  'examinations',
+  'results',
+  'communications',
+];
+
 export default defineConfig({
   root: '.',
   build: {
@@ -26,6 +39,9 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         ...Object.fromEntries(
           schoolPages.map((name) => [name, resolve(__dirname, `school/${name}.html`)])
+        ),
+        ...Object.fromEntries(
+          headteacherPages.map((name) => [`headteacher-${name}`, resolve(__dirname, `headteacher/${name}.html`)])
         ),
       },
     },

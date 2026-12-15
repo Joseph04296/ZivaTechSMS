@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · Ziva Edu</title>
+    <meta name="description" content="Dashboard - Headteacher portal - Ziva Edu." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-surface">
+    <div id="sidebar"></div>
+
+    <div class="lg:pl-[270px] min-h-screen">
+      <div id="topbar"></div>
+
+      <main class="p-4 sm:p-6 lg:p-8 page-enter">
+        <div id="page-header"></div>
+        <div id="stat-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+        <div id="page-content"></div>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+
+    <script type="module" src="/src/js/modules/headteacher/dashboard.js"></script>
+  </body>
+</html>

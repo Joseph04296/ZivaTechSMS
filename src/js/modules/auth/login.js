@@ -1,5 +1,5 @@
 import '../../main.js';
-import { DEMO_SCHOOL } from '../../config/identity.js';
+import { DEMO_SCHOOL, DEMO_USERS } from '../../config/identity.js';
 
 const form = document.getElementById('login-form');
 const passwordInput = document.getElementById('password');
@@ -9,7 +9,7 @@ const eyeIcon = document.getElementById('eye-icon');
 const emailInput = document.getElementById('email');
 const demoSchoolName = document.getElementById('demo-school-name');
 
-if (emailInput) emailInput.value = DEMO_SCHOOL.currentUser.email;
+if (emailInput) emailInput.value = DEMO_USERS[0].email;
 if (demoSchoolName) demoSchoolName.textContent = DEMO_SCHOOL.name;
 
 const EYE_OPEN = '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.7"/>';
@@ -35,16 +35,22 @@ form?.addEventListener('submit', (e) => {
     return;
   }
 
+  const account = DEMO_USERS.find((user) => user.email.toLowerCase() === email.toLowerCase() && user.password === password);
+  if (!account) {
+    errorEl.textContent = 'Invalid demo credentials. Use a listed demo account email and password.';
+    errorEl.classList.remove('hidden');
+    return;
+  }
+
   // Mock sign-in: store a simple session flag for demo purposes.
   const session = {
-    name: DEMO_SCHOOL.currentUser.name,
-    role: DEMO_SCHOOL.currentUser.role,
-    email,
+    name: account.name,
+    role: account.role,
+    email: account.email,
     school: DEMO_SCHOOL.name,
     signedInAt: new Date().toISOString(),
   };
   localStorage.setItem('ziva_session', JSON.stringify(session));
 
-  // Navigate to the dashboard
-  window.location.href = '/school/dashboard.html';
+  window.location.href = account.home;
 });

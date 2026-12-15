@@ -13,11 +13,11 @@ function isActive(href) {
   return current === target || current === target + '/' || target === current + '/';
 }
 
-export function renderSidebar(mountId = 'sidebar') {
+export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, home = '/school/dashboard.html', school = DEMO_SCHOOL } = {}) {
   const mount = document.getElementById(mountId);
   if (!mount) return;
 
-  const sectionsHtml = NAV_SECTIONS.map((section) => {
+  const sectionsHtml = sections.map((section) => {
     const items = section.items.map((item) => {
       const active = isActive(item.href);
       return `
@@ -37,7 +37,7 @@ export function renderSidebar(mountId = 'sidebar') {
   mount.innerHTML = `
     <aside id="sidebar-panel" class="fixed inset-y-0 left-0 z-40 w-[270px] bg-white border-r border-surface-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
       <div class="h-16 px-5 flex items-center justify-between border-b border-surface-border">
-        <a href="/school/dashboard.html" class="flex items-center gap-3 group">
+        <a href="${home}" class="flex items-center gap-3 group">
           <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
             <span class="text-sm font-bold tracking-tight">Z</span>
           </div>
@@ -59,8 +59,8 @@ export function renderSidebar(mountId = 'sidebar') {
         <div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-surface-muted/70">
           <div class="w-9 h-9 rounded-full bg-accent text-brand-700 flex items-center justify-center text-xs font-bold flex-shrink-0">LB</div>
           <div class="min-w-0">
-            <p class="text-sm font-semibold text-ink-900 truncate">${DEMO_SCHOOL.name}</p>
-            <p class="text-[11px] text-ink-500 truncate">${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</p>
+            <p class="text-sm font-semibold text-ink-900 truncate">${school.name}</p>
+            <p class="text-[11px] text-ink-500 truncate">${school.term} · ${school.academicYear}</p>
           </div>
         </div>
       </div>

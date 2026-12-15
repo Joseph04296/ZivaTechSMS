@@ -18,4 +18,33 @@ export const DEMO_SCHOOL = {
   },
 };
 
+export const DEMO_USERS = [
+  {
+    email: 'sarah.banda@likuniboys.edu.mw',
+    password: 'password123',
+    name: 'Sarah Banda',
+    shortName: 'Sarah',
+    role: 'School Administrator',
+    initials: 'SB',
+    home: '/school/dashboard.html',
+  },
+  {
+    email: 'michael.phiri@likuniboys.edu.mw',
+    password: 'password123',
+    name: 'Michael Phiri',
+    shortName: 'Michael',
+    role: 'Headteacher',
+    initials: 'MP',
+    home: '/headteacher/dashboard.html',
+  },
+];
+
+export const HEADTEACHER_USER = {
+  name: 'Michael Phiri',
+  shortName: 'Michael',
+  role: 'Headteacher',
+  initials: 'MP',
+  email: 'michael.phiri@likuniboys.edu.mw',
+};
+
 export const currentPeriodLabel = `${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}`;
