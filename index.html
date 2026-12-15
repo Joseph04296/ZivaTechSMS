@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in · Ziva Edu</title>
+    <meta name="description" content="Sign in to Ziva Edu, the school management platform built for Malawian schools." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-surface">
+    <div class="min-h-screen grid lg:grid-cols-2">
+      <!-- Brand panel -->
+      <div class="hidden lg:flex flex-col justify-between bg-ink-950 text-white p-10 xl:p-14 relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-600/20 blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-[28rem] h-[28rem] rounded-full bg-brand-500/10 blur-3xl"></div>
+          <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 28px 28px;"></div>
+        </div>
+
+        <div class="relative">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-soft">
+              <span class="text-base font-bold tracking-tight">Z</span>
+            </div>
+            <span class="text-xl font-bold tracking-tight">Ziva Edu</span>
+          </div>
+        </div>
+
+        <div class="relative max-w-lg">
+          <p class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-brand-300 mb-6">
+            <span class="w-6 h-px bg-brand-400"></span>
+            Built for Malawian schools
+          </p>
+          <h1 class="text-4xl xl:text-5xl font-bold leading-[1.1] tracking-tight text-white">
+            The calm centre of your
+            <span class="text-brand-300">school.</span>
+          </h1>
+          <p class="mt-6 text-base text-white/65 leading-relaxed max-w-md">
+            Manage students, staff, academics, fees and results in one clear system &mdash; designed for the way schools in Malawi actually work.
+          </p>
+
+          <div class="mt-10 grid grid-cols-3 gap-6 max-w-md">
+            <div>
+              <p class="text-2xl font-bold text-white">1,200+</p>
+              <p class="text-sm text-white/50 mt-1">Students managed</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">8</p>
+              <p class="text-sm text-white/50 mt-1">Core modules</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">MWK</p>
+              <p class="text-sm text-white/50 mt-1">Local currency</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-between text-sm text-white/40">
+          <p>&copy; 2026 Ziva Edu. All rights reserved.</p>
+          <p class="hidden xl:block">Lilongwe &middot; Malawi</p>
+        </div>
+      </div>
+
+      <!-- Form panel -->
+      <div class="flex flex-col min-h-screen">
+        <div class="flex items-center justify-between p-6 lg:p-8">
+          <div class="flex items-center gap-3 lg:hidden">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+              <span class="text-sm font-bold">Z</span>
+            </div>
+            <span class="text-lg font-bold tracking-tight text-ink-950">Ziva Edu</span>
+          </div>
+          <div class="hidden lg:block"></div>
+          <p class="text-sm text-ink-500">Need help? <a href="#" class="font-medium text-brand-700 hover:text-brand-800">Contact support</a></p>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center px-6 py-10">
+          <div class="w-full max-w-[420px]">
+            <div class="mb-8">
+              <p class="text-sm font-semibold text-brand-700 mb-2">Welcome back</p>
+              <h2 class="text-3xl font-bold tracking-tight text-ink-950">Sign in to your school</h2>
+              <p class="mt-3 text-[15px] text-ink-500 leading-relaxed">Enter your details to access the Ziva Edu dashboard.</p>
+            </div>
+
+            <form id="login-form" class="space-y-5" novalidate>
+              <div>
+                <label for="email" class="label">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" class="input" placeholder="you@school.edu.mw" required />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="password" class="label mb-0">Password</label>
+                  <a href="#" class="text-sm font-medium text-brand-700 hover:text-brand-800">Forgot password?</a>
+                </div>
+                <div class="relative">
+                  <input id="password" name="password" type="password" autocomplete="current-password" class="input pr-11" placeholder="Enter your password" value="password123" required />
+                  <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 px-3 flex items-center text-ink-300 hover:text-ink-700" aria-label="Show password">
+                    <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-2.5 text-sm text-ink-700 cursor-pointer select-none">
+                  <input type="checkbox" class="w-4 h-4 rounded border-surface-border text-brand-600 focus:ring-brand-500" checked />
+                  <span>Keep me signed in</span>
+                </label>
+              </div>
+
+              <p id="login-error" class="hidden text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2"></p>
+
+              <button type="submit" class="btn-primary w-full justify-center py-3">
+                Sign in
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-surface-border">
+              <p class="text-xs text-ink-500 leading-relaxed">
+                <span class="font-medium text-ink-700">Demo access:</span> use the pre-filled administrator account for <span id="demo-school-name">Likuni Boys Secondary School</span> to explore the dashboard.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 py-6 text-center lg:text-left lg:px-8">
+          <p class="text-xs text-ink-300">&copy; 2026 Ziva Edu. A school management platform for Malawi.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/modules/auth/login.js"></script>
+  </body>
+</html>
+

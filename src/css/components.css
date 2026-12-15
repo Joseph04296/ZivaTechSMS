@@ -1,0 +1,14 @@
+/* Shared component-level styles that are easier to express in plain CSS. */
+
+.page-enter {
+  animation: page-fade-in 220ms ease-out both;
+}
+
+.chart-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+}

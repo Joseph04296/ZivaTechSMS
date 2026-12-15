@@ -1,0 +1,964 @@
+// Generated from the tested SQL migrations. Checks, triggers, views and
+// partial indexes live only in the SQL: do not remove them.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AcademicTerm {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  academicYearId String @map("academic_year_id") @db.Uuid
+  name String 
+  startDate DateTime @map("start_date") @db.Date
+  endDate DateTime @map("end_date") @db.Date
+  isCurrent Boolean @default(false) @map("is_current")
+  academicYear AcademicYear @relation("academic_terms_academic_year_id_fkey", fields: [academicYearId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "academic_terms_academic_year_id_fkey")
+  attendanceSessions AttendanceSession[] @relation("attendance_sessions_academic_term_id_academic_year_id_fkey")
+  examinations Examination[] @relation("examinations_academic_term_id_academic_year_id_fkey")
+  feeStructures FeeStructure[] @relation("fee_structures_academic_term_id_fkey")
+  studentInvoices StudentInvoice[] @relation("student_invoices_academic_term_id_fkey")
+  timetableEntries TimetableEntry[] @relation("timetable_entries_academic_term_id_fkey")
+  @@unique([academicYearId, name], map: "academic_terms_academic_year_id_name_key")
+  @@unique([id, academicYearId], map: "academic_terms_id_academic_year_id_key")
+  @@map("academic_terms")
+}
+
+model AcademicYear {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "academic_years_name_key")
+  startDate DateTime @map("start_date") @db.Date
+  endDate DateTime @map("end_date") @db.Date
+  isCurrent Boolean @default(false) @map("is_current")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  academicTerms AcademicTerm[] @relation("academic_terms_academic_year_id_fkey")
+  classTeachers ClassTeacher[] @relation("class_teachers_academic_year_id_fkey")
+  examinations Examination[] @relation("examinations_academic_year_id_fkey")
+  studentEnrollments StudentEnrollment[] @relation("student_enrollments_academic_year_id_fkey")
+  teacherAssignments TeacherAssignment[] @relation("teacher_assignments_academic_year_id_fkey")
+  @@map("academic_years")
+}
+
+model AggregationProfile {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "aggregation_profiles_name_key")
+  subjectsToCount Int? @map("subjects_to_count")
+  method String 
+  valueUsed String @default("score") @map("value_used")
+  direction String @default("higher_is_better")
+  aggregationRules AggregationRule[] @relation("aggregation_rules_aggregation_profile_id_fkey")
+  examClasses ExamClass[] @relation("exam_classes_aggregation_profile_id_fkey")
+  @@map("aggregation_profiles")
+}
+
+model AggregationRule {
+  aggregationProfileId String @map("aggregation_profile_id") @db.Uuid
+  subjectId String @map("subject_id") @db.Uuid
+  rule String 
+  aggregationProfile AggregationProfile @relation("aggregation_rules_aggregation_profile_id_fkey", fields: [aggregationProfileId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "aggregation_rules_aggregation_profile_id_fkey")
+  subject Subject @relation("aggregation_rules_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "aggregation_rules_subject_id_fkey")
+  @@id([aggregationProfileId, subjectId])
+  @@map("aggregation_rules")
+}
+
+model Announcement {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title String 
+  body String 
+  audience String 
+  classId String? @map("class_id") @db.Uuid
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(6)
+  createdBy String @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  class Class? @relation("announcements_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "announcements_class_id_fkey")
+  createdBy2 User @relation("announcements_created_by_fkey", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "announcements_created_by_fkey")
+  @@map("announcements")
+}
+
+model AttendanceSession {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  academicYearId String @map("academic_year_id") @db.Uuid
+  academicTermId String @map("academic_term_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  classStreamId String? @map("class_stream_id") @db.Uuid
+  sessionDate DateTime @map("session_date") @db.Date
+  sessionLabel String @default("daily") @map("session_label")
+  recordedBy String? @map("recorded_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  academicTerm AcademicTerm @relation("attendance_sessions_academic_term_id_academic_year_id_fkey", fields: [academicTermId, academicYearId], references: [id, academicYearId], onDelete: NoAction, onUpdate: NoAction, map: "attendance_sessions_academic_term_id_academic_year_id_fkey")
+  class Class @relation("attendance_sessions_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "attendance_sessions_class_id_fkey")
+  classStream ClassStream? @relation("attendance_sessions_class_stream_id_class_id_fkey", fields: [classStreamId, classId], references: [id, classId], onDelete: NoAction, onUpdate: NoAction, map: "attendance_sessions_class_stream_id_class_id_fkey")
+  recordedBy2 User? @relation("attendance_sessions_recorded_by_fkey", fields: [recordedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "attendance_sessions_recorded_by_fkey")
+  studentAttendance StudentAttendance[] @relation("student_attendance_attendance_session_id_fkey")
+  @@unique([classId, classStreamId, sessionDate, sessionLabel], map: "attendance_sessions_class_id_class_stream_id_session_date_s_key")
+  @@index([sessionDate], map: "attendance_sessions_session_date_idx")
+  @@map("attendance_sessions")
+}
+
+model AuditLog {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String? @map("user_id") @db.Uuid
+  action String 
+  entityType String? @map("entity_type")
+  entityId String? @map("entity_id") @db.Uuid
+  oldValues Json? @map("old_values")
+  newValues Json? @map("new_values")
+  ipAddress String? @map("ip_address") @db.Inet
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user User? @relation("audit_logs_user_id_fkey", fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "audit_logs_user_id_fkey")
+  @@index([entityType, entityId], map: "audit_logs_entity_type_entity_id_idx")
+  @@index([createdAt], map: "audit_logs_created_at_idx")
+  @@map("audit_logs")
+}
+
+model ClassStream {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  name String 
+  class Class @relation("class_streams_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "class_streams_class_id_fkey")
+  attendanceSessions AttendanceSession[] @relation("attendance_sessions_class_stream_id_class_id_fkey")
+  classTeachers ClassTeacher[] @relation("class_teachers_class_stream_id_class_id_fkey")
+  studentEnrollments StudentEnrollment[] @relation("student_enrollments_class_stream_id_class_id_fkey")
+  teacherAssignments TeacherAssignment[] @relation("teacher_assignments_class_stream_id_class_id_fkey")
+  timetableEntries TimetableEntry[] @relation("timetable_entries_class_stream_id_class_id_fkey")
+  @@unique([classId, name], map: "class_streams_class_id_name_key")
+  @@unique([id, classId], map: "class_streams_id_class_id_key")
+  @@map("class_streams")
+}
+
+model ClassSubject {
+  classId String @map("class_id") @db.Uuid
+  subjectId String @map("subject_id") @db.Uuid
+  isCore Boolean @default(false) @map("is_core")
+  class Class @relation("class_subjects_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "class_subjects_class_id_fkey")
+  subject Subject @relation("class_subjects_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "class_subjects_subject_id_fkey")
+  @@id([classId, subjectId])
+  @@map("class_subjects")
+}
+
+model ClassTeacher {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  staffId String @map("staff_id") @db.Uuid
+  academicYearId String @map("academic_year_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  classStreamId String? @map("class_stream_id") @db.Uuid
+  academicYear AcademicYear @relation("class_teachers_academic_year_id_fkey", fields: [academicYearId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "class_teachers_academic_year_id_fkey")
+  class Class @relation("class_teachers_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "class_teachers_class_id_fkey")
+  classStream ClassStream? @relation("class_teachers_class_stream_id_class_id_fkey", fields: [classStreamId, classId], references: [id, classId], onDelete: NoAction, onUpdate: NoAction, map: "class_teachers_class_stream_id_class_id_fkey")
+  staff Staff @relation("class_teachers_staff_id_fkey", fields: [staffId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "class_teachers_staff_id_fkey")
+  @@unique([academicYearId, classId, classStreamId], map: "class_teachers_academic_year_id_class_id_class_stream_id_key")
+  @@map("class_teachers")
+}
+
+model Class {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "classes_name_key")
+  level Int 
+  educationLevel String @map("education_level")
+  announcements Announcement[] @relation("announcements_class_id_fkey")
+  attendanceSessions AttendanceSession[] @relation("attendance_sessions_class_id_fkey")
+  classStreams ClassStream[] @relation("class_streams_class_id_fkey")
+  classSubjects ClassSubject[] @relation("class_subjects_class_id_fkey")
+  classTeachers ClassTeacher[] @relation("class_teachers_class_id_fkey")
+  examClasses ExamClass[] @relation("exam_classes_class_id_fkey")
+  feeStructures FeeStructure[] @relation("fee_structures_class_id_fkey")
+  studentEnrollments StudentEnrollment[] @relation("student_enrollments_class_id_fkey")
+  teacherAssignments TeacherAssignment[] @relation("teacher_assignments_class_id_fkey")
+  timetableEntries TimetableEntry[] @relation("timetable_entries_class_id_fkey")
+  @@map("classes")
+}
+
+model Classroom {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "classrooms_name_key")
+  capacity Int? 
+  timetableEntries TimetableEntry[] @relation("timetable_entries_classroom_id_fkey")
+  @@map("classrooms")
+}
+
+model DataExportJob {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestedBy String @map("requested_by") @db.Uuid
+  exportType String @map("export_type")
+  fileAttachmentId String? @map("file_attachment_id") @db.Uuid
+  status String @default("pending")
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  fileAttachment FileAttachment? @relation("data_export_jobs_file_attachment_id_fkey", fields: [fileAttachmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "data_export_jobs_file_attachment_id_fkey")
+  requestedBy2 User @relation("data_export_jobs_requested_by_fkey", fields: [requestedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "data_export_jobs_requested_by_fkey")
+  @@map("data_export_jobs")
+}
+
+model Department {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "departments_name_key")
+  staff Staff[] @relation("staff_department_id_fkey")
+  @@map("departments")
+}
+
+model DocumentSequence {
+  kind String 
+  year Int 
+  lastValue Int @map("last_value")
+  @@id([kind, year])
+  @@map("document_sequences")
+}
+
+model ExamClass {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examinationId String @map("examination_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  aggregationProfileId String? @map("aggregation_profile_id") @db.Uuid
+  qualificationProfileId String? @map("qualification_profile_id") @db.Uuid
+  aggregationProfile AggregationProfile? @relation("exam_classes_aggregation_profile_id_fkey", fields: [aggregationProfileId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "exam_classes_aggregation_profile_id_fkey")
+  class Class @relation("exam_classes_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "exam_classes_class_id_fkey")
+  examination Examination @relation("exam_classes_examination_id_fkey", fields: [examinationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "exam_classes_examination_id_fkey")
+  qualificationProfile QualificationProfile? @relation("exam_classes_qualification_profile_id_fkey", fields: [qualificationProfileId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "exam_classes_qualification_profile_id_fkey")
+  examSubjects ExamSubject[] @relation("exam_subjects_exam_class_id_fkey")
+  @@unique([examinationId, classId], map: "exam_classes_examination_id_class_id_key")
+  @@map("exam_classes")
+}
+
+model ExamComment {
+  examinationId String @map("examination_id") @db.Uuid
+  enrollmentId String @map("enrollment_id") @db.Uuid
+  teacherComment String? @map("teacher_comment")
+  headteacherComment String? @map("headteacher_comment")
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  enrollment StudentEnrollment @relation("exam_comments_enrollment_id_fkey", fields: [enrollmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "exam_comments_enrollment_id_fkey")
+  examination Examination @relation("exam_comments_examination_id_fkey", fields: [examinationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "exam_comments_examination_id_fkey")
+  @@id([examinationId, enrollmentId])
+  @@map("exam_comments")
+}
+
+model ExamComponent {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examSubjectId String @map("exam_subject_id") @db.Uuid
+  name String 
+  weightPct Decimal @map("weight_pct") @db.Decimal(5,2)
+  maxScore Decimal @default(100) @map("max_score") @db.Decimal(6,2)
+  examSubject ExamSubject @relation("exam_components_exam_subject_id_fkey", fields: [examSubjectId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "exam_components_exam_subject_id_fkey")
+  marks Mark[] @relation("marks_exam_component_id_fkey")
+  @@unique([examSubjectId, name], map: "exam_components_exam_subject_id_name_key")
+  @@map("exam_components")
+}
+
+model ExamSubject {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examClassId String @map("exam_class_id") @db.Uuid
+  subjectId String @map("subject_id") @db.Uuid
+  gradingProfileId String @map("grading_profile_id") @db.Uuid
+  examClass ExamClass @relation("exam_subjects_exam_class_id_fkey", fields: [examClassId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "exam_subjects_exam_class_id_fkey")
+  gradingProfile GradingProfile @relation("exam_subjects_grading_profile_id_fkey", fields: [gradingProfileId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "exam_subjects_grading_profile_id_fkey")
+  subject Subject @relation("exam_subjects_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "exam_subjects_subject_id_fkey")
+  examComponents ExamComponent[] @relation("exam_components_exam_subject_id_fkey")
+  @@unique([examClassId, subjectId], map: "exam_subjects_exam_class_id_subject_id_key")
+  @@map("exam_subjects")
+}
+
+model Examination {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String 
+  academicYearId String @map("academic_year_id") @db.Uuid
+  academicTermId String @map("academic_term_id") @db.Uuid
+  status String @default("draft")
+  createdBy String? @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  academicTerm AcademicTerm @relation("examinations_academic_term_id_academic_year_id_fkey", fields: [academicTermId, academicYearId], references: [id, academicYearId], onDelete: NoAction, onUpdate: NoAction, map: "examinations_academic_term_id_academic_year_id_fkey")
+  academicYear AcademicYear @relation("examinations_academic_year_id_fkey", fields: [academicYearId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "examinations_academic_year_id_fkey")
+  createdBy2 User? @relation("examinations_created_by_fkey", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "examinations_created_by_fkey")
+  examClasses ExamClass[] @relation("exam_classes_examination_id_fkey")
+  examComments ExamComment[] @relation("exam_comments_examination_id_fkey")
+  resultPublications ResultPublication[] @relation("result_publications_examination_id_fkey")
+  @@unique([academicTermId, name], map: "examinations_academic_term_id_name_key")
+  @@map("examinations")
+}
+
+model FeeAdjustment {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoiceId String @map("invoice_id") @db.Uuid
+  type String 
+  amount Decimal @db.Decimal(14,2)
+  reason String 
+  status String @default("pending")
+  createdBy String @map("created_by") @db.Uuid
+  approvedBy String? @map("approved_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  approvedBy2 User? @relation("fee_adjustments_approved_by_fkey", fields: [approvedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fee_adjustments_approved_by_fkey")
+  createdBy2 User @relation("fee_adjustments_created_by_fkey", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fee_adjustments_created_by_fkey")
+  invoice StudentInvoice @relation("fee_adjustments_invoice_id_fkey", fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fee_adjustments_invoice_id_fkey")
+  @@index([invoiceId], map: "fee_adjustments_invoice_id_idx")
+  @@map("fee_adjustments")
+}
+
+model FeeCategory {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "fee_categories_name_key")
+  feeStructureItems FeeStructureItem[] @relation("fee_structure_items_fee_category_id_fkey")
+  invoiceItems InvoiceItem[] @relation("invoice_items_fee_category_id_fkey")
+  @@map("fee_categories")
+}
+
+model FeeStructureItem {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  feeStructureId String @map("fee_structure_id") @db.Uuid
+  feeCategoryId String @map("fee_category_id") @db.Uuid
+  amount Decimal @db.Decimal(14,2)
+  feeCategory FeeCategory @relation("fee_structure_items_fee_category_id_fkey", fields: [feeCategoryId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fee_structure_items_fee_category_id_fkey")
+  feeStructure FeeStructure @relation("fee_structure_items_fee_structure_id_fkey", fields: [feeStructureId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fee_structure_items_fee_structure_id_fkey")
+  @@unique([feeStructureId, feeCategoryId], map: "fee_structure_items_fee_structure_id_fee_category_id_key")
+  @@map("fee_structure_items")
+}
+
+model FeeStructure {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String 
+  academicTermId String @map("academic_term_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  isActive Boolean @default(true) @map("is_active")
+  academicTerm AcademicTerm @relation("fee_structures_academic_term_id_fkey", fields: [academicTermId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fee_structures_academic_term_id_fkey")
+  class Class @relation("fee_structures_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fee_structures_class_id_fkey")
+  feeStructureItems FeeStructureItem[] @relation("fee_structure_items_fee_structure_id_fkey")
+  studentInvoices StudentInvoice[] @relation("student_invoices_fee_structure_id_fkey")
+  @@unique([academicTermId, classId, name], map: "fee_structures_academic_term_id_class_id_name_key")
+  @@map("fee_structures")
+}
+
+model FileAttachment {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  storageKey String @unique(map: "file_attachments_storage_key_key") @map("storage_key")
+  fileName String @map("file_name")
+  mimeType String @map("mime_type")
+  sizeBytes BigInt @map("size_bytes")
+  uploadedBy String @map("uploaded_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  uploadedBy2 User @relation("file_attachments_uploaded_by_fkey", fields: [uploadedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "file_attachments_uploaded_by_fkey")
+  dataExportJobs DataExportJob[] @relation("data_export_jobs_file_attachment_id_fkey")
+  importJobs ImportJob[] @relation("import_jobs_file_attachment_id_fkey")
+  studentDocuments StudentDocument[] @relation("student_documents_file_attachment_id_fkey")
+  @@map("file_attachments")
+}
+
+model GradeBand {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gradingProfileId String @map("grading_profile_id") @db.Uuid
+  minScore Decimal @map("min_score") @db.Decimal(5,2)
+  grade String 
+  points Decimal? @db.Decimal(5,2)
+  remark String? 
+  isPass Boolean @map("is_pass")
+  isCredit Boolean @default(false) @map("is_credit")
+  gradingProfile GradingProfile @relation("grade_bands_grading_profile_id_fkey", fields: [gradingProfileId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "grade_bands_grading_profile_id_fkey")
+  @@unique([gradingProfileId, minScore], map: "grade_bands_grading_profile_id_min_score_key")
+  @@unique([gradingProfileId, grade], map: "grade_bands_grading_profile_id_grade_key")
+  @@map("grade_bands")
+}
+
+model GradingProfile {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "grading_profiles_name_key")
+  pointsDirection String @default("higher_is_better") @map("points_direction")
+  isActive Boolean @default(true) @map("is_active")
+  examSubjects ExamSubject[] @relation("exam_subjects_grading_profile_id_fkey")
+  gradeBands GradeBand[] @relation("grade_bands_grading_profile_id_fkey")
+  @@map("grading_profiles")
+}
+
+model Guardian {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String? @unique(map: "guardians_user_id_key") @map("user_id") @db.Uuid
+  fullName String @map("full_name")
+  phone String? 
+  alternatePhone String? @map("alternate_phone")
+  email String? 
+  address String? 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  user User? @relation("guardians_user_id_fkey", fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "guardians_user_id_fkey")
+  notifications Notification[] @relation("notifications_guardian_id_fkey")
+  studentGuardians StudentGuardian[] @relation("student_guardians_guardian_id_fkey")
+  @@index([phone], map: "guardians_phone_idx")
+  @@map("guardians")
+}
+
+model ImportJob {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestedBy String @map("requested_by") @db.Uuid
+  fileAttachmentId String @map("file_attachment_id") @db.Uuid
+  status String @default("pending")
+  errorSummary Json? @map("error_summary")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  fileAttachment FileAttachment @relation("import_jobs_file_attachment_id_fkey", fields: [fileAttachmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "import_jobs_file_attachment_id_fkey")
+  requestedBy2 User @relation("import_jobs_requested_by_fkey", fields: [requestedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "import_jobs_requested_by_fkey")
+  @@map("import_jobs")
+}
+
+model InvoiceItem {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoiceId String @map("invoice_id") @db.Uuid
+  feeCategoryId String @map("fee_category_id") @db.Uuid
+  description String 
+  amount Decimal @db.Decimal(14,2)
+  feeCategory FeeCategory @relation("invoice_items_fee_category_id_fkey", fields: [feeCategoryId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoice_items_fee_category_id_fkey")
+  invoice StudentInvoice @relation("invoice_items_invoice_id_fkey", fields: [invoiceId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "invoice_items_invoice_id_fkey")
+  @@index([invoiceId], map: "invoice_items_invoice_id_idx")
+  @@map("invoice_items")
+}
+
+model Mark {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examComponentId String @map("exam_component_id") @db.Uuid
+  enrollmentId String @map("enrollment_id") @db.Uuid
+  score Decimal? @db.Decimal(6,2)
+  isAbsent Boolean @default(false) @map("is_absent")
+  enteredBy String? @map("entered_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  enrollment StudentEnrollment @relation("marks_enrollment_id_fkey", fields: [enrollmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "marks_enrollment_id_fkey")
+  enteredBy2 User? @relation("marks_entered_by_fkey", fields: [enteredBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "marks_entered_by_fkey")
+  examComponent ExamComponent @relation("marks_exam_component_id_fkey", fields: [examComponentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "marks_exam_component_id_fkey")
+  @@unique([examComponentId, enrollmentId], map: "marks_exam_component_id_enrollment_id_key")
+  @@index([enrollmentId], map: "marks_enrollment_id_idx")
+  @@map("marks")
+}
+
+model NotificationDeliveryAttempt {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  notificationId String @map("notification_id") @db.Uuid
+  provider String 
+  providerReference String? @map("provider_reference")
+  status String 
+  errorMessage String? @map("error_message")
+  attemptedAt DateTime @default(now()) @map("attempted_at") @db.Timestamptz(6)
+  notification Notification @relation("notification_delivery_attempts_notification_id_fkey", fields: [notificationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "notification_delivery_attempts_notification_id_fkey")
+  @@index([notificationId], map: "notification_delivery_attempts_notification_id_idx")
+  @@map("notification_delivery_attempts")
+}
+
+model NotificationTemplate {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "notification_templates_name_key")
+  channel String 
+  body String 
+  @@map("notification_templates")
+}
+
+model Notification {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String? @map("user_id") @db.Uuid
+  guardianId String? @map("guardian_id") @db.Uuid
+  channel String 
+  destination String? 
+  title String? 
+  body String 
+  readAt DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  guardian Guardian? @relation("notifications_guardian_id_fkey", fields: [guardianId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "notifications_guardian_id_fkey")
+  user User? @relation("notifications_user_id_fkey", fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "notifications_user_id_fkey")
+  notificationDeliveryAttempts NotificationDeliveryAttempt[] @relation("notification_delivery_attempts_notification_id_fkey")
+  @@index([userId, readAt], map: "notifications_user_id_read_at_idx")
+  @@map("notifications")
+}
+
+model PasswordResetToken {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  tokenHash String @unique(map: "password_reset_tokens_token_hash_key") @map("token_hash")
+  deliveryMethod String @map("delivery_method")
+  attempts Int @default(0)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  usedAt DateTime? @map("used_at") @db.Timestamptz(6)
+  createdBy String? @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy2 User? @relation("password_reset_tokens_created_by_fkey", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "password_reset_tokens_created_by_fkey")
+  user User @relation("password_reset_tokens_user_id_fkey", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "password_reset_tokens_user_id_fkey")
+  @@index([userId], map: "password_reset_tokens_user_id_idx")
+  @@map("password_reset_tokens")
+}
+
+model PaymentAllocation {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  paymentId String @map("payment_id") @db.Uuid
+  invoiceId String @map("invoice_id") @db.Uuid
+  amount Decimal @db.Decimal(14,2)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  invoice StudentInvoice @relation("payment_allocations_invoice_id_fkey", fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payment_allocations_invoice_id_fkey")
+  payment Payment @relation("payment_allocations_payment_id_fkey", fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payment_allocations_payment_id_fkey")
+  @@index([paymentId], map: "payment_allocations_payment_id_idx")
+  @@index([invoiceId], map: "payment_allocations_invoice_id_idx")
+  @@map("payment_allocations")
+}
+
+model PaymentReversal {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  paymentId String @unique(map: "payment_reversals_payment_id_key") @map("payment_id") @db.Uuid
+  reason String 
+  approvedBy String @map("approved_by") @db.Uuid
+  reversedAt DateTime @default(now()) @map("reversed_at") @db.Timestamptz(6)
+  approvedBy2 User @relation("payment_reversals_approved_by_fkey", fields: [approvedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payment_reversals_approved_by_fkey")
+  payment Payment @relation("payment_reversals_payment_id_fkey", fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payment_reversals_payment_id_fkey")
+  @@map("payment_reversals")
+}
+
+model Payment {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  paymentNumber String @unique(map: "payments_payment_number_key") @default(dbgenerated("next_document_number('PAY'::text)")) @map("payment_number")
+  idempotencyKey String @unique(map: "payments_idempotency_key_key") @map("idempotency_key") @db.Uuid
+  studentId String @map("student_id") @db.Uuid
+  amount Decimal @db.Decimal(14,2)
+  method String 
+  reference String? 
+  paidOn DateTime @default(dbgenerated("CURRENT_DATE")) @map("paid_on") @db.Date
+  status String @default("posted")
+  receivedBy String @map("received_by") @db.Uuid
+  notes String? 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  receivedBy2 User @relation("payments_received_by_fkey", fields: [receivedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payments_received_by_fkey")
+  student Student @relation("payments_student_id_fkey", fields: [studentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payments_student_id_fkey")
+  paymentAllocations PaymentAllocation[] @relation("payment_allocations_payment_id_fkey")
+  paymentReversal PaymentReversal? @relation("payment_reversals_payment_id_fkey")
+  receipt Receipt? @relation("receipts_payment_id_fkey")
+  refunds Refund[] @relation("refunds_payment_id_fkey")
+  @@index([studentId], map: "payments_student_id_idx")
+  @@map("payments")
+}
+
+model Permission {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code String @unique(map: "permissions_code_key")
+  description String 
+  rolePermissions RolePermission[] @relation("role_permissions_permission_id_fkey")
+  @@map("permissions")
+}
+
+model QualificationCondition {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  qualificationProfileId String @map("qualification_profile_id") @db.Uuid
+  groupIndex Int @default(1) @map("group_index")
+  conditionType String @map("condition_type")
+  subjectId String? @map("subject_id") @db.Uuid
+  threshold Decimal? @db.Decimal(7,2)
+  qualificationProfile QualificationProfile @relation("qualification_conditions_qualification_profile_id_fkey", fields: [qualificationProfileId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "qualification_conditions_qualification_profile_id_fkey")
+  subject Subject? @relation("qualification_conditions_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "qualification_conditions_subject_id_fkey")
+  @@map("qualification_conditions")
+}
+
+model QualificationProfile {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "qualification_profiles_name_key")
+  groupLogic String @default("all_groups") @map("group_logic")
+  examClasses ExamClass[] @relation("exam_classes_qualification_profile_id_fkey")
+  qualificationConditions QualificationCondition[] @relation("qualification_conditions_qualification_profile_id_fkey")
+  @@map("qualification_profiles")
+}
+
+model Receipt {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  paymentId String @unique(map: "receipts_payment_id_key") @map("payment_id") @db.Uuid
+  receiptNumber String @unique(map: "receipts_receipt_number_key") @default(dbgenerated("next_document_number('RCT'::text)")) @map("receipt_number")
+  issuedAt DateTime @default(now()) @map("issued_at") @db.Timestamptz(6)
+  payment Payment @relation("receipts_payment_id_fkey", fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "receipts_payment_id_fkey")
+  @@map("receipts")
+}
+
+model Refund {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  paymentId String @map("payment_id") @db.Uuid
+  amount Decimal @db.Decimal(14,2)
+  reason String 
+  status String @default("pending")
+  createdBy String @map("created_by") @db.Uuid
+  approvedBy String? @map("approved_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  approvedBy2 User? @relation("refunds_approved_by_fkey", fields: [approvedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "refunds_approved_by_fkey")
+  createdBy2 User @relation("refunds_created_by_fkey", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "refunds_created_by_fkey")
+  payment Payment @relation("refunds_payment_id_fkey", fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "refunds_payment_id_fkey")
+  @@index([paymentId], map: "refunds_payment_id_idx")
+  @@map("refunds")
+}
+
+model ReportCardSubject {
+  reportCardId String @map("report_card_id") @db.Uuid
+  subjectId String @map("subject_id") @db.Uuid
+  subjectName String @map("subject_name")
+  score Decimal? @db.Decimal(5,2)
+  grade String? 
+  points Decimal? @db.Decimal(5,2)
+  position Int? 
+  components Json @default("[]")
+  reportCard ReportCard @relation("report_card_subjects_report_card_id_fkey", fields: [reportCardId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "report_card_subjects_report_card_id_fkey")
+  subject Subject @relation("report_card_subjects_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "report_card_subjects_subject_id_fkey")
+  @@id([reportCardId, subjectId])
+  @@map("report_card_subjects")
+}
+
+model ReportCardTemplate {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "report_card_templates_name_key")
+  configuration Json @default("{}")
+  isActive Boolean @default(true) @map("is_active")
+  reportCards ReportCard[] @relation("report_cards_template_id_fkey")
+  @@map("report_card_templates")
+}
+
+model ReportCard {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicationId String @map("publication_id") @db.Uuid
+  enrollmentId String @map("enrollment_id") @db.Uuid
+  templateId String? @map("template_id") @db.Uuid
+  totalScore Decimal? @map("total_score") @db.Decimal(8,2)
+  averageScore Decimal? @map("average_score") @db.Decimal(5,2)
+  aggregate Decimal? @db.Decimal(8,2)
+  positionInClass Int? @map("position_in_class")
+  positionInStream Int? @map("position_in_stream")
+  qualified Boolean? 
+  teacherComment String? @map("teacher_comment")
+  headteacherComment String? @map("headteacher_comment")
+  snapshot Json @default("{}")
+  isLatest Boolean @default(true) @map("is_latest")
+  enrollment StudentEnrollment @relation("report_cards_enrollment_id_fkey", fields: [enrollmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "report_cards_enrollment_id_fkey")
+  publication ResultPublication @relation("report_cards_publication_id_fkey", fields: [publicationId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "report_cards_publication_id_fkey")
+  template ReportCardTemplate? @relation("report_cards_template_id_fkey", fields: [templateId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "report_cards_template_id_fkey")
+  reportCardSubjects ReportCardSubject[] @relation("report_card_subjects_report_card_id_fkey")
+  @@unique([publicationId, enrollmentId], map: "report_cards_publication_id_enrollment_id_key")
+  @@index([enrollmentId], map: "report_cards_enrollment_id_idx")
+  @@map("report_cards")
+}
+
+model ResultPublication {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  examinationId String @map("examination_id") @db.Uuid
+  version Int 
+  reason String? 
+  publishedBy String @map("published_by") @db.Uuid
+  publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz(6)
+  examination Examination @relation("result_publications_examination_id_fkey", fields: [examinationId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "result_publications_examination_id_fkey")
+  publishedBy2 User @relation("result_publications_published_by_fkey", fields: [publishedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "result_publications_published_by_fkey")
+  reportCards ReportCard[] @relation("report_cards_publication_id_fkey")
+  @@unique([examinationId, version], map: "result_publications_examination_id_version_key")
+  @@map("result_publications")
+}
+
+model RolePermission {
+  roleId String @map("role_id") @db.Uuid
+  permissionId String @map("permission_id") @db.Uuid
+  permission Permission @relation("role_permissions_permission_id_fkey", fields: [permissionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "role_permissions_permission_id_fkey")
+  role Role @relation("role_permissions_role_id_fkey", fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "role_permissions_role_id_fkey")
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model Role {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "roles_name_key")
+  description String? 
+  isSystem Boolean @default(false) @map("is_system")
+  rolePermissions RolePermission[] @relation("role_permissions_role_id_fkey")
+  userRoles UserRole[] @relation("user_roles_role_id_fkey")
+  @@map("roles")
+}
+
+model SchoolSetting {
+  id Boolean @id @default(true)
+  schoolName String @map("school_name")
+  motto String? 
+  address String? 
+  phone String? 
+  email String? 
+  logoUrl String? @map("logo_url")
+  registrationNumber String? @map("registration_number")
+  currency String @default("MWK") @db.Char(3)
+  timezone String @default("Africa/Blantyre")
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  @@map("school_settings")
+}
+
+model Staff {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String? @unique(map: "staff_user_id_key") @map("user_id") @db.Uuid
+  staffNumber String? @unique(map: "staff_staff_number_key") @map("staff_number")
+  firstName String @map("first_name")
+  lastName String @map("last_name")
+  gender String? 
+  phone String? 
+  email String? 
+  qualification String? 
+  position String? 
+  departmentId String? @map("department_id") @db.Uuid
+  employmentDate DateTime? @map("employment_date") @db.Date
+  employmentStatus String @default("active") @map("employment_status")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  department Department? @relation("staff_department_id_fkey", fields: [departmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "staff_department_id_fkey")
+  user User? @relation("staff_user_id_fkey", fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "staff_user_id_fkey")
+  classTeachers ClassTeacher[] @relation("class_teachers_staff_id_fkey")
+  staffAttendance StaffAttendance[] @relation("staff_attendance_staff_id_fkey")
+  teacherAssignments TeacherAssignment[] @relation("teacher_assignments_staff_id_fkey")
+  timetableEntries TimetableEntry[] @relation("timetable_entries_staff_id_fkey")
+  @@map("staff")
+}
+
+model StaffAttendance {
+  staffId String @map("staff_id") @db.Uuid
+  attendanceDate DateTime @map("attendance_date") @db.Date
+  status String 
+  checkInTime DateTime? @map("check_in_time") @db.Time(6)
+  checkOutTime DateTime? @map("check_out_time") @db.Time(6)
+  notes String? 
+  staff Staff @relation("staff_attendance_staff_id_fkey", fields: [staffId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "staff_attendance_staff_id_fkey")
+  @@id([staffId, attendanceDate])
+  @@map("staff_attendance")
+}
+
+model StudentAttendance {
+  attendanceSessionId String @map("attendance_session_id") @db.Uuid
+  enrollmentId String @map("enrollment_id") @db.Uuid
+  status String 
+  notes String? 
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  attendanceSession AttendanceSession @relation("student_attendance_attendance_session_id_fkey", fields: [attendanceSessionId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "student_attendance_attendance_session_id_fkey")
+  enrollment StudentEnrollment @relation("student_attendance_enrollment_id_fkey", fields: [enrollmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_attendance_enrollment_id_fkey")
+  @@id([attendanceSessionId, enrollmentId])
+  @@index([enrollmentId], map: "student_attendance_enrollment_id_idx")
+  @@map("student_attendance")
+}
+
+model StudentDocument {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId String @map("student_id") @db.Uuid
+  fileAttachmentId String @map("file_attachment_id") @db.Uuid
+  documentType String @map("document_type")
+  fileAttachment FileAttachment @relation("student_documents_file_attachment_id_fkey", fields: [fileAttachmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_documents_file_attachment_id_fkey")
+  student Student @relation("student_documents_student_id_fkey", fields: [studentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "student_documents_student_id_fkey")
+  @@map("student_documents")
+}
+
+model StudentEnrollment {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studentId String @map("student_id") @db.Uuid
+  academicYearId String @map("academic_year_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  classStreamId String? @map("class_stream_id") @db.Uuid
+  status String @default("active")
+  startDate DateTime @default(dbgenerated("CURRENT_DATE")) @map("start_date") @db.Date
+  endDate DateTime? @map("end_date") @db.Date
+  academicYear AcademicYear @relation("student_enrollments_academic_year_id_fkey", fields: [academicYearId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_enrollments_academic_year_id_fkey")
+  class Class @relation("student_enrollments_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_enrollments_class_id_fkey")
+  classStream ClassStream? @relation("student_enrollments_class_stream_id_class_id_fkey", fields: [classStreamId, classId], references: [id, classId], onDelete: NoAction, onUpdate: NoAction, map: "student_enrollments_class_stream_id_class_id_fkey")
+  student Student @relation("student_enrollments_student_id_fkey", fields: [studentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_enrollments_student_id_fkey")
+  examComments ExamComment[] @relation("exam_comments_enrollment_id_fkey")
+  marks Mark[] @relation("marks_enrollment_id_fkey")
+  reportCards ReportCard[] @relation("report_cards_enrollment_id_fkey")
+  studentAttendance StudentAttendance[] @relation("student_attendance_enrollment_id_fkey")
+  studentInvoices StudentInvoice[] @relation("student_invoices_enrollment_id_fkey")
+  @@index([academicYearId, classId, classStreamId], map: "student_enrollments_academic_year_id_class_id_class_stream__idx")
+  @@map("student_enrollments")
+}
+
+model StudentGuardian {
+  studentId String @map("student_id") @db.Uuid
+  guardianId String @map("guardian_id") @db.Uuid
+  relationship String 
+  isPrimary Boolean @default(false) @map("is_primary")
+  receivesMessages Boolean @default(true) @map("receives_messages")
+  guardian Guardian @relation("student_guardians_guardian_id_fkey", fields: [guardianId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "student_guardians_guardian_id_fkey")
+  student Student @relation("student_guardians_student_id_fkey", fields: [studentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "student_guardians_student_id_fkey")
+  @@id([studentId, guardianId])
+  @@index([guardianId], map: "student_guardians_guardian_id_idx")
+  @@map("student_guardians")
+}
+
+model StudentInvoice {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoiceNumber String @unique(map: "student_invoices_invoice_number_key") @default(dbgenerated("next_document_number('INV'::text)")) @map("invoice_number")
+  enrollmentId String @map("enrollment_id") @db.Uuid
+  studentId String @map("student_id") @db.Uuid
+  academicTermId String @map("academic_term_id") @db.Uuid
+  feeStructureId String? @map("fee_structure_id") @db.Uuid
+  status String @default("draft")
+  dueDate DateTime? @map("due_date") @db.Date
+  voidReason String? @map("void_reason")
+  createdBy String? @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  academicTerm AcademicTerm @relation("student_invoices_academic_term_id_fkey", fields: [academicTermId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_invoices_academic_term_id_fkey")
+  createdBy2 User? @relation("student_invoices_created_by_fkey", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_invoices_created_by_fkey")
+  enrollment StudentEnrollment @relation("student_invoices_enrollment_id_fkey", fields: [enrollmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_invoices_enrollment_id_fkey")
+  feeStructure FeeStructure? @relation("student_invoices_fee_structure_id_fkey", fields: [feeStructureId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_invoices_fee_structure_id_fkey")
+  student Student @relation("student_invoices_student_id_fkey", fields: [studentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "student_invoices_student_id_fkey")
+  feeAdjustments FeeAdjustment[] @relation("fee_adjustments_invoice_id_fkey")
+  invoiceItems InvoiceItem[] @relation("invoice_items_invoice_id_fkey")
+  paymentAllocations PaymentAllocation[] @relation("payment_allocations_invoice_id_fkey")
+  @@index([studentId], map: "student_invoices_student_id_idx")
+  @@map("student_invoices")
+}
+
+model Student {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  admissionNumber String @unique(map: "students_admission_number_key") @default(dbgenerated("next_document_number('ADM'::text)")) @map("admission_number")
+  userId String? @unique(map: "students_user_id_key") @map("user_id") @db.Uuid
+  firstName String @map("first_name")
+  lastName String @map("last_name")
+  otherNames String? @map("other_names")
+  gender String? 
+  dateOfBirth DateTime? @map("date_of_birth") @db.Date
+  address String? 
+  medicalNotes String? @map("medical_notes")
+  status String @default("active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  user User? @relation("students_user_id_fkey", fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "students_user_id_fkey")
+  payments Payment[] @relation("payments_student_id_fkey")
+  studentDocuments StudentDocument[] @relation("student_documents_student_id_fkey")
+  studentEnrollments StudentEnrollment[] @relation("student_enrollments_student_id_fkey")
+  studentGuardians StudentGuardian[] @relation("student_guardians_student_id_fkey")
+  studentInvoices StudentInvoice[] @relation("student_invoices_student_id_fkey")
+  @@index([lastName, firstName], map: "students_last_name_first_name_idx")
+  @@map("students")
+}
+
+model Subject {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code String @unique(map: "subjects_code_key")
+  name String 
+  isActive Boolean @default(true) @map("is_active")
+  aggregationRules AggregationRule[] @relation("aggregation_rules_subject_id_fkey")
+  classSubjects ClassSubject[] @relation("class_subjects_subject_id_fkey")
+  examSubjects ExamSubject[] @relation("exam_subjects_subject_id_fkey")
+  qualificationConditions QualificationCondition[] @relation("qualification_conditions_subject_id_fkey")
+  reportCardSubjects ReportCardSubject[] @relation("report_card_subjects_subject_id_fkey")
+  teacherAssignments TeacherAssignment[] @relation("teacher_assignments_subject_id_fkey")
+  timetableEntries TimetableEntry[] @relation("timetable_entries_subject_id_fkey")
+  @@map("subjects")
+}
+
+model SystemSetting {
+  settingKey String @id @map("setting_key")
+  value Json 
+  updatedBy String? @map("updated_by") @db.Uuid
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  updatedBy2 User? @relation("system_settings_updated_by_fkey", fields: [updatedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "system_settings_updated_by_fkey")
+  @@map("system_settings")
+}
+
+model TeacherAssignment {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  staffId String @map("staff_id") @db.Uuid
+  academicYearId String @map("academic_year_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  classStreamId String? @map("class_stream_id") @db.Uuid
+  subjectId String @map("subject_id") @db.Uuid
+  academicYear AcademicYear @relation("teacher_assignments_academic_year_id_fkey", fields: [academicYearId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "teacher_assignments_academic_year_id_fkey")
+  class Class @relation("teacher_assignments_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "teacher_assignments_class_id_fkey")
+  classStream ClassStream? @relation("teacher_assignments_class_stream_id_class_id_fkey", fields: [classStreamId, classId], references: [id, classId], onDelete: NoAction, onUpdate: NoAction, map: "teacher_assignments_class_stream_id_class_id_fkey")
+  staff Staff @relation("teacher_assignments_staff_id_fkey", fields: [staffId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "teacher_assignments_staff_id_fkey")
+  subject Subject @relation("teacher_assignments_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "teacher_assignments_subject_id_fkey")
+  @@unique([staffId, academicYearId, classId, classStreamId, subjectId], map: "teacher_assignments_staff_id_academic_year_id_class_id_clas_key")
+  @@map("teacher_assignments")
+}
+
+model TimetableEntry {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  academicTermId String @map("academic_term_id") @db.Uuid
+  dayOfWeek Int @map("day_of_week")
+  periodId String @map("period_id") @db.Uuid
+  classId String @map("class_id") @db.Uuid
+  classStreamId String? @map("class_stream_id") @db.Uuid
+  subjectId String @map("subject_id") @db.Uuid
+  staffId String? @map("staff_id") @db.Uuid
+  classroomId String? @map("classroom_id") @db.Uuid
+  academicTerm AcademicTerm @relation("timetable_entries_academic_term_id_fkey", fields: [academicTermId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_academic_term_id_fkey")
+  class Class @relation("timetable_entries_class_id_fkey", fields: [classId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_class_id_fkey")
+  classStream ClassStream? @relation("timetable_entries_class_stream_id_class_id_fkey", fields: [classStreamId, classId], references: [id, classId], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_class_stream_id_class_id_fkey")
+  classroom Classroom? @relation("timetable_entries_classroom_id_fkey", fields: [classroomId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_classroom_id_fkey")
+  period TimetablePeriod @relation("timetable_entries_period_id_fkey", fields: [periodId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_period_id_fkey")
+  staff Staff? @relation("timetable_entries_staff_id_fkey", fields: [staffId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_staff_id_fkey")
+  subject Subject @relation("timetable_entries_subject_id_fkey", fields: [subjectId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "timetable_entries_subject_id_fkey")
+  @@unique([academicTermId, dayOfWeek, periodId, classId, classStreamId], map: "timetable_entries_academic_term_id_day_of_week_period_id_cl_key")
+  @@unique([academicTermId, dayOfWeek, periodId, staffId], map: "timetable_teacher_slot")
+  @@unique([academicTermId, dayOfWeek, periodId, classroomId], map: "timetable_room_slot")
+  @@map("timetable_entries")
+}
+
+model TimetablePeriod {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique(map: "timetable_periods_name_key")
+  periodOrder Int @unique(map: "timetable_periods_period_order_key") @map("period_order")
+  startTime DateTime @map("start_time") @db.Time(6)
+  endTime DateTime @map("end_time") @db.Time(6)
+  timetableEntries TimetableEntry[] @relation("timetable_entries_period_id_fkey")
+  @@map("timetable_periods")
+}
+
+model UserRole {
+  userId String @map("user_id") @db.Uuid
+  roleId String @map("role_id") @db.Uuid
+  assignedBy String? @map("assigned_by") @db.Uuid
+  assignedAt DateTime @default(now()) @map("assigned_at") @db.Timestamptz(6)
+  assignedBy2 User? @relation("user_roles_assigned_by_fkey", fields: [assignedBy], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "user_roles_assigned_by_fkey")
+  role Role @relation("user_roles_role_id_fkey", fields: [roleId], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "user_roles_role_id_fkey")
+  user User @relation("user_roles_user_id_fkey", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "user_roles_user_id_fkey")
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model UserSession {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  tokenHash String @unique(map: "user_sessions_token_hash_key") @map("token_hash")
+  ipAddress String? @map("ip_address") @db.Inet
+  userAgent String? @map("user_agent")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user User @relation("user_sessions_user_id_fkey", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "user_sessions_user_id_fkey")
+  @@index([userId], map: "user_sessions_user_id_idx")
+  @@map("user_sessions")
+}
+
+model User {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName String @map("full_name")
+  username String? 
+  email String? 
+  phone String? @unique(map: "users_phone_key")
+  passwordHash String? @map("password_hash")
+  mustChangePassword Boolean @default(true) @map("must_change_password")
+  isActive Boolean @default(true) @map("is_active")
+  failedLoginCount Int @default(0) @map("failed_login_count")
+  lockedUntil DateTime? @map("locked_until") @db.Timestamptz(6)
+  lastLoginAt DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  announcements Announcement[] @relation("announcements_created_by_fkey")
+  attendanceSessions AttendanceSession[] @relation("attendance_sessions_recorded_by_fkey")
+  auditLogs AuditLog[] @relation("audit_logs_user_id_fkey")
+  dataExportJobs DataExportJob[] @relation("data_export_jobs_requested_by_fkey")
+  examinations Examination[] @relation("examinations_created_by_fkey")
+  feeAdjustmentsAsApprovedBy2 FeeAdjustment[] @relation("fee_adjustments_approved_by_fkey")
+  feeAdjustmentsAsCreatedBy2 FeeAdjustment[] @relation("fee_adjustments_created_by_fkey")
+  fileAttachments FileAttachment[] @relation("file_attachments_uploaded_by_fkey")
+  guardian Guardian? @relation("guardians_user_id_fkey")
+  importJobs ImportJob[] @relation("import_jobs_requested_by_fkey")
+  marks Mark[] @relation("marks_entered_by_fkey")
+  notifications Notification[] @relation("notifications_user_id_fkey")
+  passwordResetTokensAsCreatedBy2 PasswordResetToken[] @relation("password_reset_tokens_created_by_fkey")
+  passwordResetTokensAsUser PasswordResetToken[] @relation("password_reset_tokens_user_id_fkey")
+  paymentReversals PaymentReversal[] @relation("payment_reversals_approved_by_fkey")
+  payments Payment[] @relation("payments_received_by_fkey")
+  refundsAsApprovedBy2 Refund[] @relation("refunds_approved_by_fkey")
+  refundsAsCreatedBy2 Refund[] @relation("refunds_created_by_fkey")
+  resultPublications ResultPublication[] @relation("result_publications_published_by_fkey")
+  staff Staff? @relation("staff_user_id_fkey")
+  studentInvoices StudentInvoice[] @relation("student_invoices_created_by_fkey")
+  student Student? @relation("students_user_id_fkey")
+  systemSettings SystemSetting[] @relation("system_settings_updated_by_fkey")
+  userRolesAsAssignedBy2 UserRole[] @relation("user_roles_assigned_by_fkey")
+  userRolesAsUser UserRole[] @relation("user_roles_user_id_fkey")
+  userSessions UserSession[] @relation("user_sessions_user_id_fkey")
+  @@map("users")
+}

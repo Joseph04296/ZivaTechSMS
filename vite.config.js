@@ -1,0 +1,33 @@
+import { defineConfig } from 'vite';
+import { resolve } from 'path';
+
+const schoolPages = [
+  'dashboard',
+  'students',
+  'school-profile',
+  'academic-years',
+  'guardians',
+  'staff',
+  'academics',
+  'attendance',
+  'timetable',
+  'examinations',
+  'results',
+  'finance',
+  'communications',
+  'settings',
+];
+
+export default defineConfig({
+  root: '.',
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        ...Object.fromEntries(
+          schoolPages.map((name) => [name, resolve(__dirname, `school/${name}.html`)])
+        ),
+      },
+    },
+  },
+});
