@@ -1,4 +1,5 @@
 import { initIcons } from '../utils/icons.js';
+import { logout } from '../utils/session.js';
 import { DEMO_SCHOOL } from '../config/identity.js';
 
 export function renderTopbar(
@@ -46,17 +47,30 @@ export function renderTopbar(
 
           <div class="hidden sm:block w-px h-7 bg-surface-border mx-1"></div>
 
-          <button class="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2 py-1 rounded-lg hover:bg-surface-muted">
-            <div class="relative">
-              <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-accent">${user.initials}</div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white"></span>
+          <div class="relative">
+            <button id="user-menu-button" class="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2 py-1 rounded-lg hover:bg-surface-muted" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu">
+              <div class="relative">
+                <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-accent">${user.initials}</div>
+                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white"></span>
+              </div>
+              <div class="hidden sm:block text-left leading-tight">
+                <p class="text-sm font-semibold text-ink-900">Welcome back, ${user.shortName}</p>
+                <p class="text-[11px] text-ink-500">${user.role}</p>
+              </div>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-ink-300 hidden sm:block"></i>
+            </button>
+
+            <div id="user-menu" class="hidden absolute right-0 top-full mt-2 w-64 card p-2 shadow-soft z-30">
+              <div class="px-3 py-2 border-b border-surface-border mb-1">
+                <p class="text-sm font-semibold text-ink-900">${user.name}</p>
+                <p class="text-xs text-ink-500">${user.role} · ${DEMO_SCHOOL.name}</p>
+              </div>
+              <button id="logout-button" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-rose-700 hover:bg-accent text-left">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>Log out</span>
+              </button>
             </div>
-            <div class="hidden sm:block text-left leading-tight">
-              <p class="text-sm font-semibold text-ink-900">Welcome back, ${user.shortName}</p>
-              <p class="text-[11px] text-ink-500">${user.role}</p>
-            </div>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-ink-300 hidden sm:block"></i>
-          </button>
+          </div>
         </div>
       </div>
     </header>`;
@@ -64,6 +78,22 @@ export function renderTopbar(
   document.getElementById('sidebar-open')?.addEventListener('click', () => {
     if (window.__zivaOpenSidebar) window.__zivaOpenSidebar();
   });
+
+  const userMenuButton = document.getElementById('user-menu-button');
+  const userMenu = document.getElementById('user-menu');
+  function closeUserMenu() {
+    userMenu?.classList.add('hidden');
+    userMenuButton?.setAttribute('aria-expanded', 'false');
+  }
+  userMenuButton?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isHidden = userMenu?.classList.toggle('hidden');
+    userMenuButton.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+  });
+  document.addEventListener('click', (event) => {
+    if (!userMenu?.contains(event.target) && !userMenuButton?.contains(event.target)) closeUserMenu();
+  });
+  document.getElementById('logout-button')?.addEventListener('click', logout);
 
   initIcons(mount);
 }

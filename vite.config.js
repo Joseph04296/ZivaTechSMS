@@ -20,6 +20,7 @@ const schoolPages = [
 
 const headteacherPages = [
   'dashboard',
+  'workflow',
   'students',
   'guardians',
   'staff',
@@ -28,6 +29,27 @@ const headteacherPages = [
   'timetable',
   'examinations',
   'results',
+  'communications',
+];
+
+const teacherPages = [
+  'dashboard',
+  'students',
+  'academics',
+  'attendance',
+  'timetable',
+  'examinations',
+  'results',
+  'communications',
+];
+
+const bursarPages = [
+  'dashboard',
+  'invoices',
+  'payments',
+  'fee-structure',
+  'balances',
+  'receipts',
   'communications',
 ];
 
@@ -42,6 +64,12 @@ export default defineConfig({
         ),
         ...Object.fromEntries(
           headteacherPages.map((name) => [`headteacher-${name}`, resolve(__dirname, `headteacher/${name}.html`)])
+        ),
+        ...Object.fromEntries(
+          teacherPages.map((name) => [`teacher-${name}`, resolve(__dirname, `teacher/${name}.html`)])
+        ),
+        ...Object.fromEntries(
+          bursarPages.map((name) => [`bursar-${name}`, resolve(__dirname, `bursar/${name}.html`)])
         ),
       },
     },

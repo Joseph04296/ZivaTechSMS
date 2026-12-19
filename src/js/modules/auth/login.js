@@ -1,5 +1,6 @@
 import '../../main.js';
 import { DEMO_SCHOOL, DEMO_USERS } from '../../config/identity.js';
+import { saveSession } from '../../utils/session.js';
 
 const form = document.getElementById('login-form');
 const passwordInput = document.getElementById('password');
@@ -43,14 +44,13 @@ form?.addEventListener('submit', (e) => {
   }
 
   // Mock sign-in: store a simple session flag for demo purposes.
-  const session = {
+  saveSession({
     name: account.name,
     role: account.role,
     email: account.email,
     school: DEMO_SCHOOL.name,
     signedInAt: new Date().toISOString(),
-  };
-  localStorage.setItem('ziva_session', JSON.stringify(session));
+  });
 
   window.location.href = account.home;
 });

@@ -41,7 +41,7 @@ npm run preview
 
 All administrator pages stay in a **single flat `school/` folder**. Each HTML file is a real Vite entry point.
 
-- `/` — sign-in page (`index.html`) with demo role-based routing (Administrator / Headteacher)
+- `/` — sign-in page (`index.html`) with demo role-based routing (Administrator / Headteacher / Teacher / Bursar)
 - `/school/dashboard.html` — school overview
 - `/school/students.html` — students, filters and fee balances
 - `/school/guardians.html` — guardians linked to students
@@ -79,6 +79,14 @@ The pattern is intentional:
 ├── headteacher/                  # Flat headteacher HTML pages
 │   ├── dashboard.html
 │   ├── students.html
+│   └── ...
+├── teacher/                      # Flat teacher HTML pages
+│   ├── dashboard.html
+│   ├── students.html
+│   └── ...
+├── bursar/                       # Flat bursar HTML pages
+│   ├── dashboard.html
+│   ├── invoices.html
 │   └── ...
 ├── src/
 │   ├── css/
@@ -119,6 +127,7 @@ The pattern is intentional:
 - `src/js/components/` contains reusable page headers, stat cards, data tables, modals and notifications.
 - `src/js/data/mock/` keeps demonstration records separate from presentation code.
 - Icons are rendered locally from `src/js/utils/icons.js`; charts use Chart.js.
+- Demo auth uses `ziva_session` in `localStorage`; the top-bar user menu provides "Log out" on all portals.
 - Palette: blue primary (`brand` scale), `#FFF3F4` soft secondary accent, `#202C4B` text and `#FAFAFC` page background; status colors stay separate.
 
 ### Module relationships
@@ -199,10 +208,14 @@ Ziva Edu is one school system with role-based portals. Each user signs in with a
 ### Key workflow ownership
 
 - **Student registration:** School Administrator creates/admissions-manages the student record; the Headteacher may oversee approval depending on school policy. Once registered, the same student record is used across attendance, exams, results and finance.
-- **Fees:** The Bursar (or authorized finance staff) sets up/maintains fee records and processes payments; the School Administrator may view/configure finance settings; Parents/Guardians and Students can only view their own balances/receipts.
-- **Attendance:** Teachers mark attendance for assigned classes; Administrators/Headteachers monitor school-wide attendance.
-- **Marks and reports:** Teachers enter marks for assigned subjects; Headteacher/School Administrator reviews and publishes reports; Parents/Guardians and Students see only published results for the linked student.
+- **Teacher accounts:** The Headteacher recommends staffing/teaching assignments, but the **School Administrator creates the staff record and account** and assigns the Teacher role in Admin → Settings & Users / Staff.
+- **Fee payments:** Fee records, invoices, payment capture, balances and receipts are updated in the **Bursar portal → Payments / Invoices / Receipts**. The Bursar is the finance data-entry owner; Admin may configure/view finance settings but should not process payments.
+- **Attendance:** Teachers mark Present/Absent/Late/Excused for assigned classes in **Teacher portal → Attendance**. Admin/Headteachers monitor and intervene; they are not the daily register data-entry owner.
+- **Timetable:** The School Administrator builds the master timetable from classes, subjects, staff and periods in **Admin portal → Timetable / Academics**. The Headteacher reviews/approves the structure; teachers view assigned lessons.
 - **Announcements:** School-wide notices are posted by Administrators/Headteachers; Teachers may post class/subject notices; Bursar may post finance notices; Parents/Guardians and Students receive relevant notices.
+- **Examination timetable:** The School Administrator creates/uploads the examination timetable in **Admin portal → Examinations**; the Headteacher reviews/approves before publication to teachers, students and guardians.
+- **Marks and report results:** Teachers enter marks for assigned subjects. The **Headteacher approves and publishes** results/report cards; Parents/Guardians and Students see only published results for the linked student.
+- **Workflow reference in UI:** The Headteacher portal includes **Workflow & Approvals** (`/headteacher/workflow.html`) with the operational ownership map and role boundaries. This is UI guidance; the backend/API must enforce it.
 
 ## Data stages
 
@@ -222,8 +235,10 @@ Ziva Edu is one school system with role-based portals. Each user signs in with a
 8. Timetable and communications — basic directories present
 9. User management and settings — basic directory present
 10. Headteacher portal — demo portal added (dashboard, students, guardians, staff, academics, attendance, timetable, exams, results, communications)
-11. Teacher, bursar, parent and student portals — pending
-12. Ziva Super Admin platform portal — pending
+11. Teacher portal — demo portal added (dashboard, my students, classes/subjects, attendance, timetable, exams, results, announcements)
+12. Bursar portal — demo portal added (dashboard, invoices, payments, fee structure, balances, receipts, finance notices)
+13. Parent and student portals — pending
+14. Ziva Super Admin platform portal — pending
 
 ## Database / API baseline
 

@@ -37,6 +37,24 @@ export const DEMO_USERS = [
     initials: 'MP',
     home: '/headteacher/dashboard.html',
   },
+  {
+    email: 'grace.moyo@likuniboys.edu.mw',
+    password: 'password123',
+    name: 'Grace Moyo',
+    shortName: 'Grace',
+    role: 'Teacher',
+    initials: 'GM',
+    home: '/teacher/dashboard.html',
+  },
+  {
+    email: 'patrick.kumwenda@likuniboys.edu.mw',
+    password: 'password123',
+    name: 'Patrick Kumwenda',
+    shortName: 'Patrick',
+    role: 'Bursar',
+    initials: 'PK',
+    home: '/bursar/dashboard.html',
+  },
 ];
 
 export const HEADTEACHER_USER = {
@@ -45,6 +63,22 @@ export const HEADTEACHER_USER = {
   role: 'Headteacher',
   initials: 'MP',
   email: 'michael.phiri@likuniboys.edu.mw',
+};
+
+export const TEACHER_USER = {
+  name: 'Grace Moyo',
+  shortName: 'Grace',
+  role: 'Teacher',
+  initials: 'GM',
+  email: 'grace.moyo@likuniboys.edu.mw',
+};
+
+export const BURSAR_USER = {
+  name: 'Patrick Kumwenda',
+  shortName: 'Patrick',
+  role: 'Bursar',
+  initials: 'PK',
+  email: 'patrick.kumwenda@likuniboys.edu.mw',
 };
 
 export const currentPeriodLabel = `${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}`;

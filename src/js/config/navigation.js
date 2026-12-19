@@ -44,6 +44,7 @@ export const HEADTEACHER_NAV_SECTIONS = [
     label: 'Main',
     items: [
       { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: '/headteacher/dashboard.html' },
+      { key: 'workflow', label: 'Workflow & Approvals', icon: 'clipboard-list', href: '/headteacher/workflow.html' },
       { key: 'students', label: 'Students', icon: 'graduation-cap', href: '/headteacher/students.html' },
       { key: 'guardians', label: 'Guardians', icon: 'users', href: '/headteacher/guardians.html' },
       { key: 'staff', label: 'Staff', icon: 'briefcase', href: '/headteacher/staff.html' },
@@ -63,6 +64,52 @@ export const HEADTEACHER_NAV_SECTIONS = [
     label: 'Operations',
     items: [
       { key: 'communications', label: 'Communications', icon: 'megaphone', href: '/headteacher/communications.html' },
+    ],
+  },
+];
+
+export const TEACHER_NAV_SECTIONS = [
+  {
+    label: 'Main',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: '/teacher/dashboard.html' },
+      { key: 'students', label: 'My Students', icon: 'graduation-cap', href: '/teacher/students.html' },
+      { key: 'academics', label: 'Classes & Subjects', icon: 'book-open', href: '/teacher/academics.html' },
+    ],
+  },
+  {
+    label: 'Teaching',
+    items: [
+      { key: 'attendance', label: 'Attendance', icon: 'calendar-check', href: '/teacher/attendance.html' },
+      { key: 'timetable', label: 'My Timetable', icon: 'clock', href: '/teacher/timetable.html' },
+      { key: 'examinations', label: 'Examinations', icon: 'file-text', href: '/teacher/examinations.html' },
+      { key: 'results', label: 'Results', icon: 'award', href: '/teacher/results.html' },
+    ],
+  },
+  {
+    label: 'Communication',
+    items: [
+      { key: 'communications', label: 'Announcements', icon: 'megaphone', href: '/teacher/communications.html' },
+    ],
+  },
+];
+
+export const BURSAR_NAV_SECTIONS = [
+  {
+    label: 'Main',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: '/bursar/dashboard.html' },
+      { key: 'invoices', label: 'Invoices', icon: 'file-text', href: '/bursar/invoices.html' },
+      { key: 'payments', label: 'Payments', icon: 'wallet', href: '/bursar/payments.html' },
+    ],
+  },
+  {
+    label: 'Finance',
+    items: [
+      { key: 'fee-structure', label: 'Fee Structure', icon: 'settings', href: '/bursar/fee-structure.html' },
+      { key: 'balances', label: 'Balances', icon: 'graduation-cap', href: '/bursar/balances.html' },
+      { key: 'receipts', label: 'Receipts', icon: 'file-text', href: '/bursar/receipts.html' },
+      { key: 'communications', label: 'Notices', icon: 'megaphone', href: '/bursar/communications.html' },
     ],
   },
 ];
