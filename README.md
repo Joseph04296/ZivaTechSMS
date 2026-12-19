@@ -70,14 +70,14 @@ The pattern is intentional:
 .
 ├── index.html                    # Sign-in page (Vite entry)
 ├── school/                       # Flat administrator HTML pages
-│   ├── dashboard.html
+│   ├── index.html
 │   ├── students.html
 │   ├── school-profile.html
 │   ├── academic-years.html
 │   ├── academics.html
 │   └── ...
 ├── headteacher/                  # Flat headteacher HTML pages
-│   ├── dashboard.html
+│   ├── index.html
 │   ├── students.html
 │   └── ...
 ├── teacher/                      # Flat teacher HTML pages
