@@ -1,6 +1,7 @@
 import '../../main.js';
 import { DEMO_SCHOOL, DEMO_USERS } from '../../config/identity.js';
 import { saveSession } from '../../utils/session.js';
+import { authenticate, homeForRole } from '../../utils/user-store.js';
 
 const form = document.getElementById('login-form');
 const passwordInput = document.getElementById('password');
@@ -36,9 +37,9 @@ form?.addEventListener('submit', (e) => {
     return;
   }
 
-  const account = DEMO_USERS.find((user) => user.email.toLowerCase() === email.toLowerCase() && user.password === password);
+  const account = authenticate(email, password);
   if (!account) {
-    errorEl.textContent = 'Invalid demo credentials. Use a listed demo account email and password.';
+    errorEl.textContent = 'Invalid demo credentials or inactive account. Use an active account and password.';
     errorEl.classList.remove('hidden');
     return;
   }
@@ -52,5 +53,5 @@ form?.addEventListener('submit', (e) => {
     signedInAt: new Date().toISOString(),
   });
 
-  window.location.href = account.home;
+  window.location.href = account.home || homeForRole(account.role);
 });

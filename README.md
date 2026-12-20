@@ -128,6 +128,7 @@ The pattern is intentional:
 - `src/js/data/mock/` keeps demonstration records separate from presentation code.
 - Icons are rendered locally from `src/js/utils/icons.js`; charts use Chart.js.
 - Demo auth uses `ziva_session` in `localStorage`; the top-bar user menu provides "Log out" on all portals.
+- Demo state keys: `ziva_students_demo_v1` (registered students), `ziva_users_demo_v1` (managed accounts) and `ziva_attendance_demo_v1` (saved class registers).
 - Palette: blue primary (`brand` scale), `#FFF3F4` soft secondary accent, `#202C4B` text and `#FAFAFC` page background; status colors stay separate.
 
 ### Module relationships
@@ -215,7 +216,6 @@ Ziva Edu is one school system with role-based portals. Each user signs in with a
 - **Announcements:** School-wide notices are posted by Administrators/Headteachers; Teachers may post class/subject notices; Bursar may post finance notices; Parents/Guardians and Students receive relevant notices.
 - **Examination timetable:** The School Administrator creates/uploads the examination timetable in **Admin portal → Examinations**; the Headteacher reviews/approves before publication to teachers, students and guardians.
 - **Marks and report results:** Teachers enter marks for assigned subjects. The **Headteacher approves and publishes** results/report cards; Parents/Guardians and Students see only published results for the linked student.
-- **Workflow reference in UI:** The Headteacher portal includes **Workflow & Approvals** (`/headteacher/workflow.html`) with the operational ownership map and role boundaries. This is UI guidance; the backend/API must enforce it.
 
 ## Data stages
 
@@ -229,13 +229,13 @@ Ziva Edu is one school system with role-based portals. Each user signs in with a
 2. School configuration — done
 3. Student management — registration, profile, edit/transfer, status changes, export and demo persistence implemented
 4. Staff management — basic directory present
-5. Attendance — basic directory present
+5. Attendance — teacher daily register implemented (Present/Absent/Late/Excused, class/date persistence, admin/headteacher monitoring)
 6. Examinations and results — basic directories present
 7. Finance — basic directory present
 8. Timetable and communications — basic directories present
-9. User management and settings — basic directory present
+9. User management and settings — admin can create/edit accounts and assign portal roles with demo persistence
 10. Headteacher portal — demo portal added (dashboard, students, guardians, staff, academics, attendance, timetable, exams, results, communications)
-11. Teacher portal — demo portal added (dashboard, my students, classes/subjects, attendance, timetable, exams, results, announcements)
+11. Teacher portal — demo portal added (dashboard, my students, classes/subjects, functional attendance register, timetable, exams, results, announcements)
 12. Bursar portal — demo portal added (dashboard, invoices, payments, fee structure, balances, receipts, finance notices)
 13. Parent and student portals — pending
 14. Ziva Super Admin platform portal — pending

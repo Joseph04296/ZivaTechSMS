@@ -5,13 +5,13 @@ import { renderStatCards } from "../../components/stat-card.js";
 import { showModal } from "../../components/modal.js";
 import { showToast } from "../../components/notifications.js";
 import { students as mockStudents, studentStats } from "../../data/mock/students.js";
+import { loadStudents, saveStudents, resetStudents } from "../../utils/student-store.js";
 import { classes, streams } from "../../data/mock/school.js";
 import { guardians } from "../../data/mock/guardians.js";
 import { DEMO_SCHOOL } from "../../config/identity.js";
 import { formatMWK } from "../../utils/currency.js";
 import { formatDate } from "../../utils/dates.js";
 
-const STORAGE_KEY = "ziva_students_demo_v1";
 const state = { query: "", className: "", status: "" };
 const baseSampleCount = mockStudents.length;
 const baseActiveCount = mockStudents.filter((student) => student.status === "Active").length;
@@ -24,25 +24,6 @@ const HTML_ENTITIES = {
   '"': "&quot;",
   "'": "&#039;",
 };
-
-function loadStudents() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return [...mockStudents];
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) && parsed.length ? parsed : [...mockStudents];
-  } catch {
-    return [...mockStudents];
-  }
-}
-
-function persistStudents() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(studentList));
-  } catch {
-    // Demo persistence is optional; the in-memory list still works.
-  }
-}
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
@@ -287,7 +268,7 @@ function openStudentForm(existing = null) {
         studentList.unshift(record);
       }
 
-      persistStudents();
+      saveStudents(studentList);
       refresh();
       showToast(isEdit ? `${record.name} updated.` : `${record.name} registered.`, "success");
     },
@@ -298,7 +279,7 @@ function toggleStatus(id) {
   const student = studentList.find((item) => item.id === id);
   if (!student) return;
   student.status = student.status === "Active" ? "Inactive" : "Active";
-  persistStudents();
+  saveStudents(studentList);
   refresh();
   showToast(`${student.name} marked ${student.status}.`, "success");
 }
@@ -310,7 +291,7 @@ function confirmRemove(student) {
     confirmText: "Remove",
     onConfirm: () => {
       studentList = studentList.filter((item) => item.id !== student.id);
-      persistStudents();
+      saveStudents(studentList);
       refresh();
       showToast(`${student.name} removed from the demo directory.`, "info");
     },
@@ -382,12 +363,7 @@ function resetDemo() {
     body: "<p>Restore the original sample students and remove any changes saved in this browser.</p>",
     confirmText: "Reset",
     onConfirm: () => {
-      studentList = [...mockStudents];
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore storage errors in private browser modes.
-      }
+      studentList = resetStudents();
       refresh();
       showToast("Demo student data reset.", "info");
     },

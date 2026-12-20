@@ -20,7 +20,6 @@ const schoolPages = [
 
 const headteacherPages = [
   'dashboard',
-  'workflow',
   'students',
   'guardians',
   'staff',

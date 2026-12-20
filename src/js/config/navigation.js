@@ -44,7 +44,6 @@ export const HEADTEACHER_NAV_SECTIONS = [
     label: 'Main',
     items: [
       { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: '/headteacher/dashboard.html' },
-      { key: 'workflow', label: 'Workflow & Approvals', icon: 'clipboard-list', href: '/headteacher/workflow.html' },
       { key: 'students', label: 'Students', icon: 'graduation-cap', href: '/headteacher/students.html' },
       { key: 'guardians', label: 'Guardians', icon: 'users', href: '/headteacher/guardians.html' },
       { key: 'staff', label: 'Staff', icon: 'briefcase', href: '/headteacher/staff.html' },

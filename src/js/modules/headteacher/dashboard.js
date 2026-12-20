@@ -48,15 +48,6 @@ function renderLists() {
     </div>`).join('');
 
   mount.innerHTML = `
-    <div class="card p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-l-4 border-brand-600">
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-700 mb-1">Operational ownership</p>
-        <p class="text-sm font-semibold text-ink-900">Know who creates, approves and publishes each school record.</p>
-        <p class="text-sm text-ink-500 mt-1">Accounts, fees, attendance, timetable, announcements, exam timetables and results are mapped in one place.</p>
-      </div>
-      <a href="/headteacher/workflow.html" class="btn-primary flex-shrink-0">Open workflow map</a>
-    </div>
-
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
       <div class="card p-5">
         <div class="mb-4">

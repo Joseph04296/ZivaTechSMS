@@ -9,6 +9,18 @@ export const students = [
   { id: 'STU-2025-108', name: 'Kondwani Kamanga', gender: 'M', className: 'Form 3A', stream: 'Sciences', guardian: 'Mary Kamanga', guardianPhone: '+265 993 002 887', status: 'Inactive', feesBalance: 150000, enrolledOn: '2025-09-04' },
   { id: 'STU-2026-009', name: 'Thandiwe Soko', gender: 'F', className: 'Form 1A', stream: 'General', guardian: 'Rose Soko', guardianPhone: '+265 885 441 220', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-13' },
   { id: 'STU-2026-010', name: 'Blessings Gondwe', gender: 'M', className: 'Form 2B', stream: 'General', guardian: 'Peter Gondwe', guardianPhone: '+265 997 663 145', status: 'Active', feesBalance: 60000, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-011', name: 'Zikomo Nkhoma', gender: 'M', className: 'Form 4A', stream: 'Sciences', guardian: 'Agnes Nkhoma', guardianPhone: '+265 884 560 990', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-12' },
+  { id: 'STU-2026-012', name: 'Chikondi Mwale', gender: 'F', className: 'Form 4A', stream: 'Sciences', guardian: 'Loveness Mwale', guardianPhone: '+265 882 110 334', status: 'Active', feesBalance: 75000, enrolledOn: '2026-01-12' },
+  { id: 'STU-2026-013', name: 'Pemphero Gondwe', gender: 'F', className: 'Form 4A', stream: 'Sciences', guardian: 'Peter Gondwe', guardianPhone: '+265 997 663 145', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-12' },
+  { id: 'STU-2026-014', name: 'Mwiza Chirwa', gender: 'M', className: 'Form 4A', stream: 'Sciences', guardian: 'Patrick Chirwa', guardianPhone: '+265 995 778 221', status: 'Active', feesBalance: 45000, enrolledOn: '2026-01-12' },
+  { id: 'STU-2026-015', name: 'Faith Kamanga', gender: 'F', className: 'Form 4A', stream: 'Sciences', guardian: 'Mary Kamanga', guardianPhone: '+265 993 002 887', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-016', name: 'Lazarus Banda', gender: 'M', className: 'Form 4A', stream: 'Sciences', guardian: 'James Banda', guardianPhone: '+265 991 456 210', status: 'Active', feesBalance: 120000, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-017', name: 'Sekani Phiri', gender: 'M', className: 'Form 3A', stream: 'Sciences', guardian: 'Mary Phiri', guardianPhone: '+265 888 412 770', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-018', name: 'Chanza Moyo', gender: 'F', className: 'Form 3A', stream: 'Sciences', guardian: 'Ethel Moyo', guardianPhone: '+265 881 909 112', status: 'Active', feesBalance: 45000, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-019', name: 'Wisdom Ligoya', gender: 'M', className: 'Form 3A', stream: 'Sciences', guardian: 'Rachel Ligoya', guardianPhone: '+265 999 330 418', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-020', name: 'Tamandani Zulu', gender: 'F', className: 'Form 3A', stream: 'Sciences', guardian: 'Christopher Zulu', guardianPhone: '+265 887 220 164', status: 'Active', feesBalance: 75000, enrolledOn: '2026-01-13' },
+  { id: 'STU-2026-021', name: 'Golden Matiya', gender: 'M', className: 'Form 3A', stream: 'Sciences', guardian: 'Sarah Matiya', guardianPhone: '+265 996 774 301', status: 'Active', feesBalance: 0, enrolledOn: '2026-01-14' },
+  { id: 'STU-2026-022', name: 'Chisomo Nyirenda', gender: 'F', className: 'Form 3A', stream: 'Sciences', guardian: 'Jonathan Nyirenda', guardianPhone: '+265 883 991 620', status: 'Active', feesBalance: 30000, enrolledOn: '2026-01-14' },
 ];
 
 export const studentStats = {
