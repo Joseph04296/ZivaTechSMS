@@ -40,7 +40,7 @@ export function renderStatCards(mountId, cards = []) {
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="text-sm font-medium text-ink-500">${card.label}</p>
-            <p class="mt-2 text-2xl font-bold tracking-tight ${card.accent || 'text-ink-950'}">${card.value}</p>
+            <p class="mt-2 text-xl font-semibold tracking-tight ${card.accent || 'text-ink-950'}">${card.value}</p>
           </div>
           ${icon}
         </div>

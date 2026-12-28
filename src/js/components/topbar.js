@@ -50,11 +50,11 @@ export function renderTopbar(
           <div class="relative">
             <button id="user-menu-button" class="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2 py-1 rounded-lg hover:bg-surface-muted" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu">
               <div class="relative">
-                <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-accent">${user.initials}</div>
+                <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-semibold ring-2 ring-accent">${user.initials}</div>
                 <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white"></span>
               </div>
               <div class="hidden sm:block text-left leading-tight">
-                <p class="text-sm font-semibold text-ink-900">Welcome back, ${user.shortName}</p>
+                <p class="text-sm font-medium text-ink-900">Welcome back, ${user.shortName}</p>
                 <p class="text-[11px] text-ink-500">${user.role}</p>
               </div>
               <i data-lucide="chevron-down" class="w-4 h-4 text-ink-300 hidden sm:block"></i>

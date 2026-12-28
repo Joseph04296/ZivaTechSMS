@@ -15,7 +15,7 @@ export function renderPageHeader(
         <div class="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
           <div>
             ${subtitle ? `<p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300 mb-2">${subtitle}</p>` : ''}
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">${title}</h2>
+            <h2 class="text-2xl font-semibold tracking-tight">${title}</h2>
             ${description ? `<p class="mt-2 text-sm text-white/70 max-w-xl">${description}</p>` : ''}
             ${showSchool ? `<p class="mt-3 text-xs text-white/45">${DEMO_SCHOOL.name} · ${DEMO_SCHOOL.term} ${DEMO_SCHOOL.academicYear}</p>` : ''}
           </div>
@@ -29,7 +29,7 @@ export function renderPageHeader(
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
       <div>
         ${subtitle ? `<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-700 mb-1">${subtitle}</p>` : ''}
-        <h2 class="text-2xl font-bold text-ink-950 tracking-tight">${title}</h2>
+        <h2 class="text-xl font-semibold text-ink-950 tracking-tight">${title}</h2>
         ${description ? `<p class="text-sm text-ink-500 mt-1">${description}</p>` : ''}
         ${showSchool ? `<p class="text-xs text-ink-400 mt-2">${DEMO_SCHOOL.name} · ${DEMO_SCHOOL.term} ${DEMO_SCHOOL.academicYear}</p>` : ''}
       </div>

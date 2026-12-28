@@ -199,7 +199,7 @@ function renderRecentStudents() {
       <tr>
         <td>
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-[11px] font-bold flex-shrink-0">${initials}</div>
+            <div class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-[11px] font-semibold flex-shrink-0">${initials}</div>
             <span class="font-medium text-ink-900">${s.name}</span>
           </div>
         </td>
@@ -216,8 +216,8 @@ function renderUpcoming() {
   el.innerHTML = upcomingEvents.map((ev) => `
     <div class="flex items-start gap-3">
       <div class="w-11 h-11 rounded-xl bg-surface-muted border border-surface-border flex flex-col items-center justify-center flex-shrink-0">
-        <span class="text-[9px] font-bold tracking-wider text-ink-400 leading-none">${ev.month}</span>
-        <span class="text-sm font-bold text-ink-900 leading-none mt-1">${ev.day}</span>
+        <span class="text-[9px] font-semibold tracking-wider text-ink-400 leading-none">${ev.month}</span>
+        <span class="text-sm font-semibold text-ink-900 leading-none mt-1">${ev.day}</span>
       </div>
       <div class="min-w-0 pt-0.5">
         <p class="text-sm font-medium text-ink-900 leading-snug">${ev.title}</p>

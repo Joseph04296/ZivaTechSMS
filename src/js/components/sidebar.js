@@ -39,10 +39,10 @@ export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, ho
       <div class="h-16 px-5 flex items-center justify-between border-b border-surface-border">
         <a href="${home}" class="flex items-center gap-3 group">
           <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
-            <span class="text-sm font-bold tracking-tight">Z</span>
+            <span class="text-sm font-semibold tracking-tight">Z</span>
           </div>
           <div class="leading-tight">
-            <p class="text-[15px] font-bold text-ink-950 tracking-tight">Ziva Edu</p>
+            <p class="text-sm font-semibold text-ink-950 tracking-tight">Ziva Edu</p>
             <p class="text-[11px] text-ink-300 -mt-0.5">School platform</p>
           </div>
         </a>
@@ -57,7 +57,7 @@ export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, ho
 
       <div class="p-4 border-t border-surface-border">
         <div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-surface-muted/70">
-          <div class="w-9 h-9 rounded-full bg-accent text-brand-700 flex items-center justify-center text-xs font-bold flex-shrink-0">LB</div>
+          <div class="w-9 h-9 rounded-full bg-accent text-brand-700 flex items-center justify-center text-xs font-semibold flex-shrink-0">LB</div>
           <div class="min-w-0">
             <p class="text-sm font-semibold text-ink-900 truncate">${school.name}</p>
             <p class="text-[11px] text-ink-500 truncate">${school.term} · ${school.academicYear}</p>

@@ -92,7 +92,7 @@ function renderTable() {
       <tr>
         <td>
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-[11px] font-bold flex-shrink-0">${escapeHtml(initials)}</div>
+            <div class="w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-[11px] font-semibold flex-shrink-0">${escapeHtml(initials)}</div>
             <div>
               <p class="font-medium text-ink-900 leading-tight">${escapeHtml(student.name)}</p>
               <p class="text-xs text-ink-400 mt-0.5">${student.gender === "F" ? "Female" : "Male"} · ${escapeHtml(student.stream)}</p>

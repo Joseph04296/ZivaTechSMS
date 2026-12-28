@@ -3,6 +3,9 @@ export default {
   content: [
     './index.html',
     './school/**/*.html',
+    './headteacher/**/*.html',
+    './teacher/**/*.html',
+    './bursar/**/*.html',
     './src/**/*.{js,ts}',
   ],
   theme: {

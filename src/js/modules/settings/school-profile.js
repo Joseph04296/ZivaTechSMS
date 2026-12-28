@@ -42,11 +42,11 @@ bootAdminPage({ title: 'School Profile', subtitle: 'School Setup' }, () => {
       <div class="mt-5 space-y-3">
         <div class="p-4 rounded-xl border border-surface-border">
           <p class="text-xs text-ink-400">Academic year</p>
-          <p class="mt-1 text-lg font-bold text-ink-950">${schoolProfile.academicYear}</p>
+          <p class="mt-1 text-lg font-semibold text-ink-950">${schoolProfile.academicYear}</p>
         </div>
         <div class="p-4 rounded-xl border border-surface-border">
           <p class="text-xs text-ink-400">Current term</p>
-          <p class="mt-1 text-lg font-bold text-brand-700">${schoolProfile.term}</p>
+          <p class="mt-1 text-lg font-semibold text-brand-700">${schoolProfile.term}</p>
         </div>
       </div>
     </div>`;
