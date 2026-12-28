@@ -4,6 +4,19 @@ Ziva Edu is a **secondary-school management system** for Malawian schools. The r
 
 The frontend uses **HTML5 + Tailwind CSS + vanilla JavaScript ES modules**. There is no React dependency.
 
+## Demo sign-in
+
+Demo credentials · password `password123` for all accounts · school `Likuni Boys Secondary School` · `Term 2 · 2025/2026`
+
+| Portal | Email | Landing page |
+| --- | --- | --- |
+| School Administrator | `sarah.banda@likuniboys.edu.mw` | `/school/dashboard.html` |
+| Headteacher | `michael.phiri@likuniboys.edu.mw` | `/headteacher/dashboard.html` |
+| Teacher | `grace.moyo@likuniboys.edu.mw` | `/teacher/dashboard.html` |
+| Bursar | `patrick.kumwenda@likuniboys.edu.mw` | `/bursar/dashboard.html` |
+
+Accounts are created and managed by the School Administrator in **Admin → Settings & Users**. These are demo-only credentials; a real deployment must authenticate and enforce permissions on the backend.
+
 ## Product scope
 
 - Secondary schools only: **Forms 1–4**
