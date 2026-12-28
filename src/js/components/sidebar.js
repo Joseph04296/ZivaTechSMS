@@ -37,14 +37,8 @@ export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, ho
   mount.innerHTML = `
     <aside id="sidebar-panel" class="fixed inset-y-0 left-0 z-40 w-[270px] bg-white border-r border-surface-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
       <div class="h-16 px-5 flex items-center justify-between border-b border-surface-border">
-        <a href="${home}" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
-            <span class="text-sm font-semibold tracking-tight">Z</span>
-          </div>
-          <div class="leading-tight">
-            <p class="text-sm font-semibold text-ink-950 tracking-tight">Ziva Edu</p>
-            <p class="text-[11px] text-ink-300 -mt-0.5">School platform</p>
-          </div>
+        <a href="${home}" class="flex items-center group">
+          <img src="/brand/zivatech-logo.png" alt="Ziva Edu" class="h-9 w-auto" />
         </a>
         <button id="sidebar-close" class="lg:hidden p-2 -mr-2 rounded-lg text-ink-500 hover:bg-surface-muted" aria-label="Close menu">
           <i data-lucide="x" class="w-5 h-5"></i>

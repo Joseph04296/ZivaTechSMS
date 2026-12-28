@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign in · Ziva Edu</title>
     <meta name="description" content="Sign in to Ziva Edu, the school management platform built for Malawian schools." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/brand/zivatech-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
@@ -13,65 +13,33 @@
   <body class="min-h-[100dvh] bg-surface">
     <div class="min-h-[100dvh] grid lg:grid-cols-2">
       <!-- Brand panel -->
-      <div class="hidden lg:flex flex-col justify-between bg-ink-950 text-white p-8 xl:p-10 relative overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none">
-          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-600/20 blur-3xl"></div>
-          <div class="absolute bottom-0 left-0 w-[28rem] h-[28rem] rounded-full bg-brand-500/10 blur-3xl"></div>
-          <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <div class="hidden lg:flex flex-col bg-ink-950 text-white relative overflow-hidden">
+        <img src="/images/login.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/45 to-ink-950/25"></div>
+
+        <div class="relative p-8 xl:p-10">
+          <img src="/brand/zivatech-logo-light.png" alt="Ziva Edu" class="h-10 w-auto" />
         </div>
 
-        <div class="relative">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-soft">
-              <span class="text-sm font-semibold tracking-tight">Z</span>
-            </div>
-            <span class="text-lg font-semibold tracking-tight">Ziva Edu</span>
+        <div class="relative mt-auto p-8 xl:p-10">
+          <div class="max-w-lg">
+            <h1 class="text-3xl xl:text-4xl font-semibold leading-[1.15] tracking-tight text-white">
+              The calm centre of your
+              <span class="text-brand-300">school.</span>
+            </h1>
+            <p class="mt-4 text-sm text-white/80 leading-relaxed max-w-md">
+              Manage students, staff, academics, fees and results in one clear system &mdash; designed for the way schools in Malawi actually work.
+            </p>
           </div>
-        </div>
-
-        <div class="relative max-w-lg">
-          <p class="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-brand-300 mb-4">
-            <span class="w-6 h-px bg-brand-400"></span>
-            Built for Malawian schools
-          </p>
-          <h1 class="text-3xl xl:text-4xl font-semibold leading-[1.15] tracking-tight text-white">
-            The calm centre of your
-            <span class="text-brand-300">school.</span>
-          </h1>
-          <p class="mt-4 text-sm text-white/65 leading-relaxed max-w-md">
-            Manage students, staff, academics, fees and results in one clear system &mdash; designed for the way schools in Malawi actually work.
-          </p>
-
-          <div class="mt-7 grid grid-cols-3 gap-4 max-w-md">
-            <div>
-              <p class="text-xl font-semibold text-white">1,200+</p>
-              <p class="text-xs text-white/50 mt-0.5">Students managed</p>
-            </div>
-            <div>
-              <p class="text-xl font-semibold text-white">8</p>
-              <p class="text-xs text-white/50 mt-0.5">Core modules</p>
-            </div>
-            <div>
-              <p class="text-xl font-semibold text-white">MWK</p>
-              <p class="text-xs text-white/50 mt-0.5">Local currency</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative flex items-center justify-between text-xs text-white/40">
-          <p>&copy; 2026 Ziva Edu. All rights reserved.</p>
-          <p class="hidden xl:block">Lilongwe &middot; Malawi</p>
+          <p class="mt-8 text-xs text-white/60">&copy; 2026 Ziva Edu. All rights reserved.</p>
         </div>
       </div>
 
       <!-- Form panel -->
       <div class="flex flex-col min-h-[100dvh]">
         <div class="flex items-center justify-between p-4 lg:p-5">
-          <div class="flex items-center gap-3 lg:hidden">
-            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
-              <span class="text-xs font-semibold">Z</span>
-            </div>
-            <span class="text-base font-semibold tracking-tight text-ink-950">Ziva Edu</span>
+          <div class="lg:hidden">
+            <img src="/brand/zivatech-logo.png" alt="Ziva Edu" class="h-8 w-auto" />
           </div>
           <div class="hidden lg:block"></div>
           <p class="text-xs text-ink-500">Need help? <a href="#" class="font-medium text-brand-700 hover:text-brand-800">Contact support</a></p>
