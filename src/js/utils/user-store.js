@@ -1,6 +1,7 @@
 import { DEMO_USERS } from '../config/identity.js';
 
 const STORAGE_KEY = 'ziva_users_demo_v1';
+const MIGRATION_KEY = 'ziva_users_demo_v2_seeded';
 
 function normalize(user) {
   return {
@@ -26,6 +27,18 @@ export function loadUsers() {
     if (!saved) return getDefaultUsers();
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed) || !parsed.length) return getDefaultUsers();
+
+    // One-time seed for browsers that saved the earlier 4-account list.
+    if (!localStorage.getItem(MIGRATION_KEY)) {
+      const known = new Set(parsed.map((u) => u.email));
+      localStorage.setItem(MIGRATION_KEY, '1');
+      const missing = getDefaultUsers().filter((u) => !known.has(u.email));
+      if (missing.length) {
+        const merged = [...parsed, ...missing].map(normalize);
+        saveUsers(merged);
+        return merged;
+      }
+    }
     return parsed.map(normalize);
   } catch {
     return getDefaultUsers();
@@ -35,6 +48,7 @@ export function loadUsers() {
 export function saveUsers(users) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(users.map(normalize)));
+    localStorage.setItem(MIGRATION_KEY, '1');
   } catch {
     // Demo-only persistence.
   }
@@ -43,6 +57,7 @@ export function saveUsers(users) {
 export function resetUsers() {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(MIGRATION_KEY);
   } catch {
     // ignore
   }

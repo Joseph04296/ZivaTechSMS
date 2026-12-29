@@ -14,6 +14,8 @@ Demo credentials · password `password123` for all accounts · school `Likuni Bo
 | Headteacher | `michael.phiri@likuniboys.edu.mw` | `/headteacher/dashboard.html` |
 | Teacher | `grace.moyo@likuniboys.edu.mw` | `/teacher/dashboard.html` |
 | Bursar | `patrick.kumwenda@likuniboys.edu.mw` | `/bursar/dashboard.html` |
+| Parent/Guardian | `james.banda@likuniboys.edu.mw` | `/parent/dashboard.html` |
+| Student | `chisomo.banda@likuniboys.edu.mw` | `/student/dashboard.html` |
 
 Accounts are created and managed by the School Administrator in **Admin → Settings & Users**. These are demo-only credentials; a real deployment must authenticate and enforce permissions on the backend.
 

@@ -6,6 +6,8 @@ export default {
     './headteacher/**/*.html',
     './teacher/**/*.html',
     './bursar/**/*.html',
+    './parent/**/*.html',
+    './student/**/*.html',
     './src/**/*.{js,ts}',
   ],
   theme: {

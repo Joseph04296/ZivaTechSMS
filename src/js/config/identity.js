@@ -55,6 +55,24 @@ export const DEMO_USERS = [
     initials: 'PK',
     home: '/bursar/dashboard.html',
   },
+  {
+    email: 'james.banda@likuniboys.edu.mw',
+    password: 'password123',
+    name: 'James Banda',
+    shortName: 'James',
+    role: 'Parent/Guardian',
+    initials: 'JB',
+    home: '/parent/dashboard.html',
+  },
+  {
+    email: 'chisomo.banda@likuniboys.edu.mw',
+    password: 'password123',
+    name: 'Chisomo Banda',
+    shortName: 'Chisomo',
+    role: 'Student',
+    initials: 'CB',
+    home: '/student/dashboard.html',
+  },
 ];
 
 export const HEADTEACHER_USER = {
@@ -79,6 +97,25 @@ export const BURSAR_USER = {
   role: 'Bursar',
   initials: 'PK',
   email: 'patrick.kumwenda@likuniboys.edu.mw',
+};
+
+export const PARENT_USER = {
+  name: 'James Banda',
+  shortName: 'James',
+  role: 'Parent/Guardian',
+  initials: 'JB',
+  email: 'james.banda@likuniboys.edu.mw',
+};
+
+export const STUDENT_USER = {
+  name: 'Chisomo Banda',
+  shortName: 'Chisomo',
+  role: 'Student',
+  initials: 'CB',
+  email: 'chisomo.banda@likuniboys.edu.mw',
+  studentId: 'STU-2026-002',
+  className: 'Form 4A',
+  stream: 'Sciences',
 };
 
 export const currentPeriodLabel = `${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}`;

@@ -52,6 +52,21 @@ const bursarPages = [
   'communications',
 ];
 
+const parentPages = [
+  'dashboard',
+  'results',
+  'timetable',
+  'finance',
+  'communications',
+];
+
+const studentPages = [
+  'dashboard',
+  'results',
+  'timetable',
+  'communications',
+];
+
 export default defineConfig({
   root: '.',
   build: {
@@ -69,6 +84,12 @@ export default defineConfig({
         ),
         ...Object.fromEntries(
           bursarPages.map((name) => [`bursar-${name}`, resolve(__dirname, `bursar/${name}.html`)])
+        ),
+        ...Object.fromEntries(
+          parentPages.map((name) => [`parent-${name}`, resolve(__dirname, `parent/${name}.html`)])
+        ),
+        ...Object.fromEntries(
+          studentPages.map((name) => [`student-${name}`, resolve(__dirname, `student/${name}.html`)])
         ),
       },
     },

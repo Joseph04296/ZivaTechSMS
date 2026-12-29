@@ -16,7 +16,11 @@ export function loadStudents() {
       const knownIds = new Set(parsed.map((student) => student.id));
       const missing = mockStudents.filter((student) => !knownIds.has(student.id));
       localStorage.setItem(MIGRATION_KEY, '1');
-      if (missing.length) return [...parsed, ...missing];
+      if (missing.length) {
+        const merged = [...parsed, ...missing];
+        saveStudents(merged);
+        return merged;
+      }
     }
     return parsed;
   } catch {

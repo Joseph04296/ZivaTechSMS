@@ -112,3 +112,38 @@ export const BURSAR_NAV_SECTIONS = [
     ],
   },
 ];
+
+export const PARENT_NAV_SECTIONS = [
+  {
+    label: 'Main',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: '/parent/dashboard.html' },
+      { key: 'results', label: 'Results', icon: 'award', href: '/parent/results.html' },
+      { key: 'timetable', label: 'Timetable', icon: 'clock', href: '/parent/timetable.html' },
+    ],
+  },
+  {
+    label: 'School Life',
+    items: [
+      { key: 'finance', label: 'Fees & Invoices', icon: 'wallet', href: '/parent/finance.html' },
+      { key: 'communications', label: 'Announcements', icon: 'megaphone', href: '/parent/communications.html' },
+    ],
+  },
+];
+
+export const STUDENT_NAV_SECTIONS = [
+  {
+    label: 'Main',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: '/student/dashboard.html' },
+      { key: 'results', label: 'Results', icon: 'award', href: '/student/results.html' },
+      { key: 'timetable', label: 'My Timetable', icon: 'clock', href: '/student/timetable.html' },
+    ],
+  },
+  {
+    label: 'School Life',
+    items: [
+      { key: 'communications', label: 'Announcements', icon: 'megaphone', href: '/student/communications.html' },
+    ],
+  },
+];

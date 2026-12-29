@@ -16,6 +16,7 @@ function escapeHtml(value) {
 }
 
 export function buildSearchResults(query, role) {
+  if (!['School Administrator', 'Headteacher', 'Teacher', 'Bursar'].includes(role)) return [];
   const term = String(query || '').trim().toLowerCase();
   if (term.length < 2) return [];
 
@@ -80,6 +81,8 @@ export function renderTopbar(
   const mount = document.getElementById(mountId);
   if (!mount) return;
 
+  const showSearch = ['School Administrator', 'Headteacher', 'Teacher', 'Bursar'].includes(user.role);
+
   mount.innerHTML = `
     <header class="h-16 bg-white/85 backdrop-blur-sm border-b border-surface-border sticky top-0 z-20">
       <div class="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -88,6 +91,7 @@ export function renderTopbar(
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
 
+          ${showSearch ? `
           <div class="relative w-full max-w-[190px] sm:w-72 sm:max-w-none lg:w-96" id="topbar-search-wrap">
             <label class="flex items-center gap-2 bg-white border border-surface-border rounded-lg px-3 py-2 w-full shadow-sm">
               <i data-lucide="search" class="w-4 h-4 text-ink-300 flex-shrink-0"></i>
@@ -102,7 +106,7 @@ export function renderTopbar(
               <kbd class="hidden lg:inline-flex items-center text-[10px] font-semibold text-ink-300 border border-surface-border rounded px-1.5 py-0.5">Ctrl K</kbd>
             </label>
             <div id="topbar-search-results" class="hidden absolute left-0 top-full mt-2 w-60 sm:w-80 card p-2 shadow-soft z-30"></div>
-          </div>
+          </div>` : ''}
         </div>
 
         <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
