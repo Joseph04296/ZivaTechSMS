@@ -7,7 +7,9 @@ import { initIcons } from '../../utils/icons.js';
 import { users as mockUsers, settingAreas } from '../../data/mock/settings.js';
 import { ROLE_LAYERS, MODULE_ACCESS, canAccessModule } from '../../config/roles.js';
 import { loadUsers, saveUsers, resetUsers, homeForRole } from '../../utils/user-store.js';
+import { getQueryParam } from '../../utils/query.js';
 
+const searchQuery = getQueryParam('q').toLowerCase();
 const roles = [...ROLE_LAYERS.platform, ...ROLE_LAYERS.school];
 const moduleKeys = Object.keys(MODULE_ACCESS);
 let users = loadUsers();
@@ -26,6 +28,10 @@ function render() {
   const mount = document.getElementById('module-table');
   if (!mount) return;
 
+  const visibleUsers = searchQuery
+    ? users.filter((u) => [u.name, u.email, u.role].some((v) => String(v || '').toLowerCase().includes(searchQuery)))
+    : users;
+
   renderStatCards('stat-cards', [
     { label: 'Users', value: String(users.length), icon: 'users', tone: 'brand' },
     { label: 'Active', value: String(users.filter((u) => u.status === 'Active').length), icon: 'user-check', tone: 'emerald' },
@@ -41,6 +47,7 @@ function render() {
           <p class="text-sm text-ink-500 mt-0.5">School Administrator creates accounts and assigns roles. Demo accounts are saved in this browser.</p>
         </div>
         <div class="flex items-center gap-2">
+          ${searchQuery ? '<a href="/school/settings.html" class="text-xs font-medium text-brand-700 hover:text-brand-800">Clear filter</a>' : ''}
           <button id="reset-users" class="btn-secondary">Reset demo</button>
           <button id="add-user" class="btn-primary"><i data-lucide="plus" class="w-4 h-4"></i><span>Add user</span></button>
         </div>
@@ -49,7 +56,7 @@ function render() {
         <table class="table">
           <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th class="text-right">Action</th></tr></thead>
           <tbody>
-            ${users.map((u) => `
+            ${visibleUsers.map((u) => `
               <tr>
                 <td><div class="font-medium text-ink-900">${esc(u.name)}</div><div class="text-xs text-ink-400">${esc(u.initials)}</div></td>
                 <td class="text-ink-600">${esc(u.email)}</td>

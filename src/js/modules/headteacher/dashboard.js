@@ -2,8 +2,8 @@ import { bootHeadteacherPage } from '../../utils/headteacher-page.js';
 import { renderPageHeader } from '../../components/page-header.js';
 import { renderStatCards } from '../../components/stat-card.js';
 import { DEMO_SCHOOL } from '../../config/identity.js';
-import { students } from '../../data/mock/students.js';
-import { attendance } from '../../data/mock/attendance.js';
+import { loadStudents } from '../../utils/student-store.js';
+import { monitoringRows } from '../../utils/attendance-store.js';
 import { results } from '../../data/mock/results.js';
 import { announcements } from '../../data/mock/communications.js';
 import { examinations } from '../../data/mock/examinations.js';
@@ -75,8 +75,10 @@ function renderLists() {
 
 function init() {
   bootHeadteacherPage({ title: 'Dashboard', subtitle: 'Headteacher' }, () => {
-    const present = attendance.reduce((sum, r) => sum + (r.present || 0), 0);
-    const totalMarked = attendance.reduce((sum, r) => sum + (r.present || 0) + (r.absent || 0) + (r.late || 0), 0) || 1;
+    const students = loadStudents();
+    const attendanceRows = monitoringRows();
+    const present = attendanceRows.reduce((sum, r) => sum + (r.present || 0), 0);
+    const totalMarked = attendanceRows.reduce((sum, r) => sum + (r.present || 0) + (r.absent || 0) + (r.late || 0), 0) || 1;
     const attendanceRate = Math.round((present / totalMarked) * 100);
     const pendingResults = results.filter((r) => r.status !== 'Published').length;
 
@@ -94,8 +96,8 @@ function init() {
     });
 
     renderStatCards('stat-cards', [
-      { label: 'Students', value: String(students.length), icon: 'graduation-cap', tone: 'brand', note: 'sample records' },
-      { label: 'Attendance rate', value: `${attendanceRate}%`, icon: 'calendar-check', tone: 'emerald', note: 'sample records' },
+      { label: 'Students', value: String(students.length), icon: 'graduation-cap', tone: 'brand', note: 'registered students' },
+      { label: 'Attendance rate', value: `${attendanceRate}%`, icon: 'calendar-check', tone: 'emerald', note: 'including teacher registers' },
       { label: 'Pending results', value: String(pendingResults), icon: 'award', tone: 'amber', note: 'needs review' },
       { label: 'Announcements', value: String(announcements.length), icon: 'megaphone', tone: 'sky', note: 'this term' },
     ]);

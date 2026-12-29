@@ -2,7 +2,7 @@ import { bootTeacherPage } from '../../utils/teacher-page.js';
 import { renderPageHeader } from '../../components/page-header.js';
 import { renderStatCards } from '../../components/stat-card.js';
 import { DEMO_SCHOOL, TEACHER_USER } from '../../config/identity.js';
-import { students } from '../../data/mock/students.js';
+import { loadStudents } from '../../utils/student-store.js';
 import { timetable } from '../../data/mock/timetable.js';
 import { examinations } from '../../data/mock/examinations.js';
 import { results } from '../../data/mock/results.js';
@@ -18,7 +18,7 @@ function escapeHtml(value) {
 
 function init() {
   bootTeacherPage({ title: 'Dashboard', subtitle: 'Teacher' }, () => {
-    const myStudents = students.filter((s) => ASSIGNED_CLASSES.includes(s.className));
+    const myStudents = loadStudents().filter((s) => ASSIGNED_CLASSES.includes(s.className));
     const myLessons = timetable.filter((t) => t.teacher === TEACHER_USER.name || ASSIGNED_CLASSES.includes(t.className));
     const myResults = results.filter((r) => ASSIGNED_CLASSES.includes(r.className));
 

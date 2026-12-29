@@ -7,7 +7,7 @@ function init() {
     renderSimpleTablePage({
       title: 'Examinations',
       description: 'Examination schedule and mark-entry status for your subjects.',
-      note: 'Mark entry can be added as a dedicated workflow next',
+      note: 'Examination schedule (demo view)',
       stats: [
         { label: 'Exams', value: String(examinations.length), icon: 'file-text', tone: 'brand' },
         { label: 'Open', value: String(examinations.filter((e) => e.status !== 'Completed').length), icon: 'clock', tone: 'amber' },

@@ -6,8 +6,8 @@ function init() {
   bootTeacherPage({ title: 'Announcements', subtitle: 'Teacher' }, () => {
     renderSimpleTablePage({
       title: 'Announcements',
-      description: 'School notices and class/subject announcements you can manage.',
-      note: 'Demo view — compose/class-audience posting can be added next',
+      description: 'School notices and class/subject announcements.',
+      note: 'School and class notices (demo view)',
       stats: [
         { label: 'Announcements', value: String(announcements.length), icon: 'megaphone', tone: 'brand' },
         { label: 'Audiences', value: String(new Set(announcements.map((a) => a.audience)).size), icon: 'users', tone: 'emerald' },

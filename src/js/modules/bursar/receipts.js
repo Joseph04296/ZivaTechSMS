@@ -8,7 +8,7 @@ function init() {
     renderSimpleTablePage({
       title: 'Receipts',
       description: 'Issue and preview payment receipts.',
-      note: 'Demo view — print/preview workflow can be added next',
+      note: 'Issued payment receipts (demo view)',
       stats: [
         { label: 'Receipts', value: String(invoices.length), icon: 'file-text', tone: 'brand' },
         { label: 'With payments', value: String(invoices.filter((i) => (i.paid || 0) > 0).length), icon: 'wallet', tone: 'emerald' },

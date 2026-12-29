@@ -11,8 +11,9 @@ import { guardians } from "../../data/mock/guardians.js";
 import { DEMO_SCHOOL } from "../../config/identity.js";
 import { formatMWK } from "../../utils/currency.js";
 import { formatDate } from "../../utils/dates.js";
+import { getQueryParam } from "../../utils/query.js";
 
-const state = { query: "", className: "", status: "" };
+const state = { query: getQueryParam("q"), className: "", status: "" };
 const baseSampleCount = mockStudents.length;
 const baseActiveCount = mockStudents.filter((student) => student.status === "Active").length;
 let studentList = loadStudents();
@@ -415,6 +416,8 @@ function init() {
         </button>`,
     });
 
+    const search = document.getElementById("student-search");
+    if (search) search.value = state.query;
     refresh();
     wireFilters();
   });

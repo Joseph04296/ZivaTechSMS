@@ -11,7 +11,7 @@ export function escapeHtml(value) {
     .replace(/'/g, '&#039;');
 }
 
-export function renderSimpleTablePage({ title, subtitle = 'Headteacher', description, stats = [], columns = [], rows = [], note = 'Read-only view' }) {
+export function renderSimpleTablePage({ title, subtitle = 'Teacher', description, stats = [], columns = [], rows = [], note = 'Read-only view', actions = '' }) {
   renderPageHeader('page-header', { title, subtitle, description });
   if (stats.length) {
     renderStatCards('stat-cards', stats);
@@ -30,6 +30,7 @@ export function renderSimpleTablePage({ title, subtitle = 'Headteacher', descrip
           <p class="text-sm font-semibold text-ink-900">${escapeHtml(title)}</p>
           <p class="text-xs text-ink-400 mt-0.5">${escapeHtml(note)}</p>
         </div>
+        ${actions ? `<div class="flex-shrink-0">${actions}</div>` : ''}
       </div>
       <div class="table-wrap">
         <table class="table">

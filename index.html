@@ -41,8 +41,6 @@
           <div class="lg:hidden">
             <img src="/brand/zivatech-logo.png" alt="Ziva Edu" class="h-8 w-auto" />
           </div>
-          <div class="hidden lg:block"></div>
-          <p class="text-xs text-ink-500">Need help? <a href="#" class="font-medium text-brand-700 hover:text-brand-800">Contact support</a></p>
         </div>
 
         <div class="flex-1 flex items-center justify-center px-6 py-4 sm:py-6">
@@ -60,23 +58,13 @@
               </div>
 
               <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="password" class="label mb-0">Password</label>
-                  <a href="#" class="text-sm font-medium text-brand-700 hover:text-brand-800">Forgot password?</a>
-                </div>
+                <label for="password" class="label">Password</label>
                 <div class="relative">
                   <input id="password" name="password" type="password" autocomplete="current-password" class="input pr-11" placeholder="Enter your password" required />
                   <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 px-3 flex items-center text-ink-300 hover:text-ink-700" aria-label="Show password">
                     <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                   </button>
                 </div>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <label class="inline-flex items-center gap-2.5 text-sm text-ink-700 cursor-pointer select-none">
-                  <input type="checkbox" class="w-4 h-4 rounded border-surface-border text-brand-600 focus:ring-brand-500" checked />
-                  <span>Keep me signed in</span>
-                </label>
               </div>
 
               <p id="login-error" class="hidden text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2"></p>

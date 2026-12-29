@@ -9,7 +9,7 @@ function init() {
     renderSimpleTablePage({
       title: 'Payments',
       description: 'Capture and review fee payments.',
-      note: 'Demo view — payment capture workflow can be added next',
+      note: 'Recorded fee payments (demo view)',
       stats: [
         { label: 'Recorded payments', value: formatMWK(paidTotal), icon: 'wallet', tone: 'emerald' },
         { label: 'Invoices touched', value: String(invoices.length), icon: 'file-text', tone: 'brand' },
