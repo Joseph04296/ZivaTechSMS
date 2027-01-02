@@ -29,13 +29,9 @@ function init() {
       title: 'Family overview',
       subtitle: `Welcome back, ${PARENT_USER.shortName}`,
       description: 'Your children’s enrolment, published results and fee balances.',
-      dark: true,
       showSchool: false,
       actions: `
-        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</span>
-        </span>`,
+        <span class="badge-gray">${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</span>`,
     });
 
     renderStatCards('stat-cards', [
@@ -51,7 +47,7 @@ function init() {
         <div class="card p-5">
           <div class="flex items-center justify-between gap-4 mb-4">
             <div>
-              <p class="text-sm font-semibold text-ink-900">My children</p>
+              <p class="text-sm font-bold text-ink-900">My children</p>
               <p class="text-xs text-ink-400 mt-0.5">Enrolment and fee balance</p>
             </div>
             <a href="/parent/finance.html" class="text-xs font-medium text-brand-700 hover:text-brand-800">View fees</a>
@@ -68,7 +64,7 @@ function init() {
           </div>
         </div>
         <div class="card p-5">
-          <p class="text-sm font-semibold text-ink-900">Announcements</p>
+          <p class="text-sm font-bold text-ink-900">Announcements</p>
           <p class="text-xs text-ink-400 mt-0.5 mb-4">School and guardian notices</p>
           <div>
             ${notices.map((notice) => `

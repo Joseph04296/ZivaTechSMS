@@ -15,3 +15,27 @@
 canvas {
   image-rendering: -webkit-optimize-contrast;
 }
+
+/* Sentence case everywhere: labels stay quiet so the figures stand out. */
+body .uppercase {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Large Ziva mark on the sign-in panel. */
+.auth-mark {
+  position: absolute;
+  width: 46rem;
+  max-width: none;
+  top: -9rem;
+  right: -13rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

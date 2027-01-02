@@ -144,7 +144,8 @@ The pattern is intentional:
 - Icons are rendered locally from `src/js/utils/icons.js`; charts use Chart.js.
 - Demo auth uses `ziva_session` in `localStorage`; the top-bar user menu provides "Log out" on all portals.
 - Demo state keys: `ziva_students_demo_v1` (registered students), `ziva_users_demo_v1` (managed accounts) and `ziva_attendance_demo_v1` (saved class registers).
-- Palette: blue primary (`brand` scale), `#FFF3F4` soft secondary accent, `#202C4B` text and `#FAFAFC` page background; status colors stay separate.
+- Visual style matches Ziva People: teal primary `#0b7a70` (`brand` scale), navy `#162b39` text, `#f6f8f8` page background and sidebar, Geist type. Tokens live in `tailwind.config.js`; shared classes in `src/css/input.css`.
+- Style rules: sentence-case labels, plain line icons without backgrounds, outlined status pills, no outside font servers (Geist is in `src/css/fonts/`).
 
 ### Module relationships
 

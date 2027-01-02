@@ -37,7 +37,7 @@ export function renderSimpleTablePage({
     <div class="card">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border flex items-center justify-between gap-4">
         <div>
-          <p class="text-sm font-semibold text-ink-900">${escapeHtml(title)}</p>
+          <p class="text-sm font-bold text-ink-900">${escapeHtml(title)}</p>
           <p class="text-xs text-ink-400 mt-0.5">${escapeHtml(note)}</p>
         </div>
         ${actions ? `<div class="flex-shrink-0">${actions}</div>` : ''}

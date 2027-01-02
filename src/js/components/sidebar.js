@@ -21,7 +21,7 @@ export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, ho
     const items = section.items.map((item) => {
       const active = isActive(item.href);
       return `
-        <a href="${item.href}" class="nav-link ${active ? 'active' : ''}" data-nav="${item.key}">
+        <a href="${item.href}" class="nav-link ${active ? 'active' : ''}" ${active ? 'aria-current="page"' : ''} data-nav="${item.key}">
           <i data-lucide="${item.icon}" class="nav-icon"></i>
           <span>${item.label}</span>
         </a>`;
@@ -29,18 +29,19 @@ export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, ho
 
     return `
       <div class="mb-5">
-        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-300">${section.label}</p>
+        <p class="px-3 mb-1 text-2xs text-ink-500">${section.label}</p>
         <nav class="space-y-0.5">${items}</nav>
       </div>`;
   }).join('');
 
   mount.innerHTML = `
-    <aside id="sidebar-panel" class="fixed inset-y-0 left-0 z-40 w-[270px] bg-white border-r border-surface-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
-      <div class="h-16 px-5 flex items-center justify-between border-b border-surface-border">
-        <a href="${home}" class="flex items-center group">
-          <img src="/brand/zivatech-logo.png" alt="Ziva Edu" class="h-9 w-auto" />
+    <aside id="sidebar-panel" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface border-r border-surface-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="h-16 pl-6 pr-3 flex items-center justify-between">
+        <a href="${home}" class="flex items-center gap-2.5">
+          <img src="/brand/ziva-mark.svg" alt="" class="w-7 h-7" />
+          <span class="text-base font-bold tracking-tight text-ink-900">Ziva Edu</span>
         </a>
-        <button id="sidebar-close" class="lg:hidden p-2 -mr-2 rounded-lg text-ink-500 hover:bg-surface-muted" aria-label="Close menu">
+        <button id="sidebar-close" class="lg:hidden p-2 rounded-lg text-ink-500 hover:bg-surface-muted" aria-label="Close menu">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -50,16 +51,15 @@ export function renderSidebar(mountId = 'sidebar', { sections = NAV_SECTIONS, ho
       </div>
 
       <div class="p-4 border-t border-surface-border">
-        <div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-surface-muted/70">
-          <div class="w-9 h-9 rounded-full bg-accent text-brand-700 flex items-center justify-center text-xs font-semibold flex-shrink-0">LB</div>
+        <div class="px-2">
           <div class="min-w-0">
             <p class="text-sm font-semibold text-ink-900 truncate">${school.name}</p>
-            <p class="text-[11px] text-ink-500 truncate">${school.term} · ${school.academicYear}</p>
+            <p class="text-2xs text-ink-500 truncate">${school.term} · ${school.academicYear}</p>
           </div>
         </div>
       </div>
     </aside>
-    <div id="sidebar-overlay" class="fixed inset-0 bg-ink-950/30 z-30 hidden lg:hidden"></div>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-ink-950/60 z-30 hidden lg:hidden"></div>
   `;
 
   const panel = document.getElementById('sidebar-panel');

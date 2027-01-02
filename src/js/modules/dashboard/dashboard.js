@@ -1,4 +1,4 @@
-﻿import { bootAdminPage } from "../../utils/page.js";
+import { bootAdminPage } from "../../utils/page.js";
 import { initIcons } from "../../utils/icons.js";
 import Chart from "chart.js/auto";
 import { renderPageHeader } from "../../components/page-header.js";
@@ -9,12 +9,18 @@ import { dashboardStats, feeCollection, enrollmentByLevel, recentStudents, upcom
 
 // Dashboard statistics are rendered with the shared stat-card component.
 
+// Canvas text does not update by itself when a web font arrives.
+function redrawWhenFontLoads(canvas) {
+  document.fonts?.load('12px Geist').then(() => Chart.getChart(canvas)?.update()).catch(() => {});
+}
+
 function renderFeeChart() {
   const ctx = document.getElementById("feeChart");
   if (!ctx) return;
 
-  const gridColor = "#eceae6";
-  const tickColor = "#7a7872";
+  redrawWhenFontLoads(ctx);
+  const gridColor = "#eef2f2";
+  const tickColor = "#5f7077";
 
   new Chart(ctx, {
     type: "bar",
@@ -24,8 +30,8 @@ function renderFeeChart() {
         {
           label: "Collected",
           data: feeCollection.collected,
-          backgroundColor: "#2563eb",
-          hoverBackgroundColor: "#1d4ed8",
+          backgroundColor: "#0b7a70",
+          hoverBackgroundColor: "#0a625b",
           borderRadius: 6,
           borderSkipped: false,
           barPercentage: 0.55,
@@ -35,12 +41,12 @@ function renderFeeChart() {
           label: "Target",
           data: feeCollection.target,
           type: "line",
-          borderColor: "#bfdbfe",
+          borderColor: "#e3a33c",
           backgroundColor: "transparent",
           borderWidth: 2,
           pointRadius: 0,
           pointHoverRadius: 4,
-          pointBackgroundColor: "#60a5fa",
+          pointBackgroundColor: "#e3a33c",
           tension: 0.35,
         },
       ],
@@ -60,16 +66,16 @@ function renderFeeChart() {
             boxWidth: 8,
             boxHeight: 8,
             padding: 18,
-            color: "#5c5a66",
-            font: { family: "DM Sans", size: 12, weight: "500" },
+            color: "#495a62",
+            font: { family: "Geist", size: 12, weight: "500" },
           },
         },
         tooltip: {
-          backgroundColor: "#1c1b23",
+          backgroundColor: "#162b39",
           padding: 10,
           cornerRadius: 8,
-          titleFont: { family: "DM Sans", size: 12, weight: "600" },
-          bodyFont: { family: "DM Sans", size: 12 },
+          titleFont: { family: "Geist", size: 12, weight: "600" },
+          bodyFont: { family: "Geist", size: 12 },
           callbacks: {
             label: (ctx) => ` ${ctx.dataset.label}: MWK ${ctx.parsed.y}M`,
           },
@@ -79,7 +85,7 @@ function renderFeeChart() {
         x: {
           grid: { display: false },
           border: { display: false },
-          ticks: { color: tickColor, font: { family: "DM Sans", size: 12 } },
+          ticks: { color: tickColor, font: { family: "Geist", size: 12 } },
         },
         y: {
           grid: { color: gridColor, drawTicks: false },
@@ -87,7 +93,7 @@ function renderFeeChart() {
           ticks: {
             color: tickColor,
             padding: 10,
-            font: { family: "DM Sans", size: 12 },
+            font: { family: "Geist", size: 12 },
             callback: (v) => v + "M",
           },
           suggestedMax: 5,
@@ -101,7 +107,8 @@ function renderEnrolmentChart() {
   const ctx = document.getElementById("enrolmentChart");
   if (!ctx) return;
 
-  const colors = ["#2563eb", "#60a5fa", "#93c5fd", "#dbeafe"];
+  redrawWhenFontLoads(ctx);
+  const colors = ["#0b7a70", "#7dcfc4", "#e3a33c", "#162b39"];
   const total = enrollmentByLevel.values.reduce((a, b) => a + b, 0);
 
   new Chart(ctx, {
@@ -126,10 +133,10 @@ function renderEnrolmentChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: "#1c1b23",
+          backgroundColor: "#162b39",
           padding: 10,
           cornerRadius: 8,
-          bodyFont: { family: "DM Sans", size: 12 },
+          bodyFont: { family: "Geist", size: 12 },
           callbacks: {
             label: (c) => {
               const pct = ((c.parsed / total) * 100).toFixed(1);
@@ -146,15 +153,15 @@ function renderEnrolmentChart() {
           const { width, height, ctx } = chart;
           ctx.restore();
           const fontSize = (height / 140).toFixed(2);
-          ctx.font = `700 ${fontSize}em "DM Sans"`;
+          ctx.font = `600 ${fontSize}em "Geist"`;
           ctx.textBaseline = "middle";
-          ctx.fillStyle = "#14131a";
+          ctx.fillStyle = "#162b39";
           const text = total.toLocaleString();
           const textX = Math.round((width - ctx.measureText(text).width) / 2);
           const textY = height / 2 - 6;
           ctx.fillText(text, textX, textY);
-          ctx.font = `500 ${(height / 260).toFixed(2)}em "DM Sans"`;
-          ctx.fillStyle = "#7a7872";
+          ctx.font = `500 ${(height / 260).toFixed(2)}em "Geist"`;
+          ctx.fillStyle = "#5f7077";
           const sub = "Students";
           const subX = Math.round((width - ctx.measureText(sub).width) / 2);
           ctx.fillText(sub, subX, textY + 18);
@@ -194,12 +201,10 @@ function renderRecentStudents() {
     return '<span class="badge-gray">' + status + '</span>';
   };
   el.innerHTML = recentStudents.map((s) => {
-    const initials = s.name.split(" ").map((n) => n[0]).slice(0, 2).join("");
     return `
       <tr>
         <td>
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-[11px] font-semibold flex-shrink-0">${initials}</div>
             <span class="font-medium text-ink-900">${s.name}</span>
           </div>
         </td>
@@ -215,9 +220,9 @@ function renderUpcoming() {
   if (!el) return;
   el.innerHTML = upcomingEvents.map((ev) => `
     <div class="flex items-start gap-3">
-      <div class="w-11 h-11 rounded-xl bg-surface-muted border border-surface-border flex flex-col items-center justify-center flex-shrink-0">
-        <span class="text-[9px] font-semibold tracking-wider text-ink-400 leading-none">${ev.month}</span>
-        <span class="text-sm font-semibold text-ink-900 leading-none mt-1">${ev.day}</span>
+      <div class="w-9 flex flex-col items-center justify-center flex-shrink-0">
+        <span class="text-2xs font-semibold tracking-wider text-ink-400 leading-none">${ev.month}</span>
+        <span class="text-sm font-bold text-ink-900 leading-none mt-1">${ev.day}</span>
       </div>
       <div class="min-w-0 pt-0.5">
         <p class="text-sm font-medium text-ink-900 leading-snug">${ev.title}</p>
@@ -247,12 +252,8 @@ function init() {
       subtitle: `Welcome back, ${DEMO_SCHOOL.currentUser.shortName}`,
       description: `Here's what's happening at ${DEMO_SCHOOL.name} this term.`,
       showSchool: false,
-      dark: true,
       actions: `
-        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</span>
-        </span>`,
+        <span class="badge-gray">${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</span>`,
     });
 
     renderStatCards('stat-cards', dashboardStats.map((stat) => ({

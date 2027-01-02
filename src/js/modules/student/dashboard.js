@@ -30,13 +30,9 @@ function init() {
       title: 'My school day',
       subtitle: `Welcome back, ${STUDENT_USER.shortName}`,
       description: `Your lessons, results and school notices for ${DEMO_SCHOOL.term}.`,
-      dark: true,
       showSchool: false,
       actions: `
-        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>${escapeHtml(className)} · ${escapeHtml(me?.stream || STUDENT_USER.stream)}</span>
-        </span>`,
+        <span class="badge-gray">${escapeHtml(className)} · ${escapeHtml(me?.stream || STUDENT_USER.stream)}</span>`,
     });
 
     renderStatCards('stat-cards', [
@@ -52,7 +48,7 @@ function init() {
         <div class="card p-5">
           <div class="flex items-center justify-between gap-4 mb-4">
             <div>
-              <p class="text-sm font-semibold text-ink-900">My lessons</p>
+              <p class="text-sm font-bold text-ink-900">My lessons</p>
               <p class="text-xs text-ink-400 mt-0.5">From the ${escapeHtml(className)} timetable</p>
             </div>
             <a href="/student/timetable.html" class="text-xs font-medium text-brand-700 hover:text-brand-800">Full timetable</a>
@@ -69,7 +65,7 @@ function init() {
           </div>
         </div>
         <div class="card p-5">
-          <p class="text-sm font-semibold text-ink-900">Announcements</p>
+          <p class="text-sm font-bold text-ink-900">Announcements</p>
           <p class="text-xs text-ink-400 mt-0.5 mb-4">School notices</p>
           <div>
             ${notices.map((notice) => `

@@ -21,7 +21,7 @@ bootAdminPage({ title: 'Classes & Subjects', subtitle: 'School Setup' }, () => {
   document.getElementById('classes-table').innerHTML = `
     <div class="card">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border">
-        <h3 class="text-base font-semibold text-ink-950">Classes</h3>
+        <h3 class="text-sm font-bold text-ink-950">Classes</h3>
         <p class="text-sm text-ink-500 mt-0.5">Form 1–4 classes with class teachers and enrolment.</p>
       </div>
       <div id="classes-table-data"></div>
@@ -45,7 +45,7 @@ bootAdminPage({ title: 'Classes & Subjects', subtitle: 'School Setup' }, () => {
   document.getElementById('subjects-table').innerHTML = `
     <div class="card">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border">
-        <h3 class="text-base font-semibold text-ink-950">Subjects</h3>
+        <h3 class="text-sm font-bold text-ink-950">Subjects</h3>
         <p class="text-sm text-ink-500 mt-0.5">Subjects offered in the secondary school curriculum.</p>
       </div>
       <div id="subjects-table-data"></div>

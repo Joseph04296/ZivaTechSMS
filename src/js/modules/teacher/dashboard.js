@@ -26,13 +26,9 @@ function init() {
       title: 'My teaching overview',
       subtitle: `Welcome back, ${TEACHER_USER.shortName}`,
       description: `Your assigned classes, lessons and marking tasks for ${DEMO_SCHOOL.term}.`,
-      dark: true,
       showSchool: false,
       actions: `
-        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>${ASSIGNED_SUBJECT} · ${ASSIGNED_CLASSES.join(', ')}</span>
-        </span>`,
+        <span class="badge-gray">${ASSIGNED_SUBJECT} · ${ASSIGNED_CLASSES.join(', ')}</span>`,
     });
 
     renderStatCards('stat-cards', [
@@ -46,7 +42,7 @@ function init() {
     mount.innerHTML = `
       <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <div class="card p-5">
-          <p class="text-sm font-semibold text-ink-900">Today's/next lessons</p>
+          <p class="text-sm font-bold text-ink-900">Today's/next lessons</p>
           <p class="text-xs text-ink-400 mt-0.5 mb-4">From your timetable</p>
           <div>
             ${myLessons.slice(0, 5).map((t) => `
@@ -60,7 +56,7 @@ function init() {
           </div>
         </div>
         <div class="card p-5">
-          <p class="text-sm font-semibold text-ink-900">Announcements</p>
+          <p class="text-sm font-bold text-ink-900">Announcements</p>
           <p class="text-xs text-ink-400 mt-0.5 mb-4">School and class notices</p>
           <div>
             ${announcements.slice(0, 5).map((a) => `

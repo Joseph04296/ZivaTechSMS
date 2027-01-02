@@ -33,7 +33,7 @@ function renderLists() {
         <p class="text-xs text-ink-400 mt-0.5">${escapeHtml(row.exam)} · ${escapeHtml(row.term)}</p>
       </div>
       <div class="text-right">
-        <p class="text-sm font-semibold text-ink-900">${escapeHtml(row.passRate)}</p>
+        <p class="text-sm font-bold text-ink-900">${escapeHtml(row.passRate)}</p>
         <p class="text-xs text-ink-400">Pass rate</p>
       </div>
     </div>`).join('');
@@ -51,21 +51,21 @@ function renderLists() {
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
       <div class="card p-5">
         <div class="mb-4">
-          <p class="text-sm font-semibold text-ink-900">Examinations</p>
+          <p class="text-sm font-bold text-ink-900">Examinations</p>
           <p class="text-xs text-ink-400 mt-0.5">Schedule requiring oversight</p>
         </div>
         <div>${examRows}</div>
       </div>
       <div class="card p-5">
         <div class="mb-4">
-          <p class="text-sm font-semibold text-ink-900">Recent results</p>
+          <p class="text-sm font-bold text-ink-900">Recent results</p>
           <p class="text-xs text-ink-400 mt-0.5">Class performance summaries</p>
         </div>
         <div>${resultRows}</div>
       </div>
       <div class="card p-5">
         <div class="mb-4">
-          <p class="text-sm font-semibold text-ink-900">Announcements</p>
+          <p class="text-sm font-bold text-ink-900">Announcements</p>
           <p class="text-xs text-ink-400 mt-0.5">School communications</p>
         </div>
         <div>${noticeRows}</div>
@@ -86,13 +86,9 @@ function init() {
       title: 'School overview',
       subtitle: `Welcome back, ${DEMO_SCHOOL.name}`,
       description: 'Monitor academics, attendance and school performance.',
-      dark: true,
       showSchool: false,
       actions: `
-        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</span>
-        </span>`,
+        <span class="badge-gray">${DEMO_SCHOOL.term} · ${DEMO_SCHOOL.academicYear}</span>`,
     });
 
     renderStatCards('stat-cards', [
