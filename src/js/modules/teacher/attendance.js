@@ -181,7 +181,7 @@ function render() {
     <div class="card mb-6">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <p class="text-sm font-semibold text-ink-900">Daily register · ${escapeHtml(selectedClass)}</p>
+          <p class="text-sm font-bold text-ink-900">Daily register · ${escapeHtml(selectedClass)}</p>
           <p class="text-xs text-ink-400 mt-0.5">
             ${existing
               ? `Saved ${escapeHtml(formatSaved(existing.updatedAt))} by ${escapeHtml(existing.recordedBy || recordedBy())}`
@@ -209,7 +209,7 @@ function render() {
 
     <div class="card">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border">
-        <p class="text-sm font-semibold text-ink-900">Saved registers</p>
+        <p class="text-sm font-bold text-ink-900">Saved registers</p>
         <p class="text-xs text-ink-400 mt-0.5">Teacher-entered summaries available to Admin and Headteacher monitoring views.</p>
       </div>
       <div class="table-wrap">

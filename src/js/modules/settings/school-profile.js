@@ -20,7 +20,7 @@ bootAdminPage({ title: 'School Profile', subtitle: 'School Setup' }, () => {
     <div class="card p-5 sm:p-6 lg:col-span-2">
       <div class="flex items-center justify-between mb-5">
         <div>
-          <h3 class="text-base font-semibold text-ink-950">School details</h3>
+          <h3 class="text-sm font-bold text-ink-950">School details</h3>
           <p class="text-sm text-ink-500 mt-0.5">Shown on reports, receipts and official documents.</p>
         </div>
         <button id="edit-school" class="btn-secondary">
@@ -37,7 +37,7 @@ bootAdminPage({ title: 'School Profile', subtitle: 'School Setup' }, () => {
       </dl>
     </div>
     <div class="card p-5 sm:p-6">
-      <h3 class="text-base font-semibold text-ink-950">Current academic period</h3>
+      <h3 class="text-sm font-bold text-ink-950">Current academic period</h3>
       <p class="text-sm text-ink-500 mt-1">Used as the default across all modules.</p>
       <div class="mt-5 space-y-3">
         <div class="p-4 rounded-xl border border-surface-border">

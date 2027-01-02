@@ -8,13 +8,13 @@ export function showToast(message, tone = 'success') {
   })();
 
   const colors = {
-    success: 'bg-emerald-600',
-    error: 'bg-rose-600',
-    info: 'bg-brand-600',
+    success: 'bg-ink-950',
+    error: 'bg-rose-700',
+    info: 'bg-ink-950',
   };
 
   const toast = document.createElement('div');
-  toast.className = `px-4 py-3 rounded-lg text-white text-sm shadow-soft ${colors[tone] || colors.info}`;
+  toast.className = `px-4 py-3 rounded-xl text-white text-xs shadow-soft ${colors[tone] || colors.info}`;
   toast.textContent = message;
   root.appendChild(toast);
   setTimeout(() => toast.remove(), 3500);

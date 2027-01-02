@@ -17,13 +17,9 @@ function init() {
       title: 'Finance overview',
       subtitle: 'Welcome back, Patrick',
       description: 'Track collections, outstanding balances and payment activity.',
-      dark: true,
       showSchool: false,
       actions: `
-        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm text-white">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Term 2 · 2025/2026</span>
-        </span>`,
+        <span class="badge-gray">Term 2 · 2025/2026</span>`,
     });
 
     renderStatCards('stat-cards', [
@@ -37,7 +33,7 @@ function init() {
     mount.innerHTML = `
       <div class="card">
         <div class="px-5 sm:px-6 py-4 border-b border-surface-border">
-          <p class="text-sm font-semibold text-ink-900">Latest invoices</p>
+          <p class="text-sm font-bold text-ink-900">Latest invoices</p>
           <p class="text-xs text-ink-400 mt-0.5">Payment and balance status</p>
         </div>
         <div class="table-wrap">

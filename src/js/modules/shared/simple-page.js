@@ -27,7 +27,7 @@ export function renderSimplePage({
         <div class="card">
           <div class="px-5 sm:px-6 py-4 border-b border-surface-border flex items-center justify-between gap-4">
             <div>
-              <h3 class="text-base font-semibold text-ink-950">${title} overview</h3>
+              <h3 class="text-sm font-bold text-ink-950">${title} overview</h3>
               <p class="text-sm text-ink-500 mt-0.5">Current demonstration records</p>
             </div>
             <span class="badge-brand">${badge}</span>

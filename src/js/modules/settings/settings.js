@@ -43,7 +43,7 @@ function render() {
     <div class="card">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div>
-          <h3 class="text-base font-semibold text-ink-950">User accounts</h3>
+          <h3 class="text-sm font-bold text-ink-950">User accounts</h3>
           <p class="text-sm text-ink-500 mt-0.5">School Administrator creates accounts and assigns roles. Demo accounts are saved in this browser.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -73,7 +73,7 @@ function render() {
 
     <div class="card mt-4">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border">
-        <h3 class="text-base font-semibold text-ink-950">Configuration areas</h3>
+        <h3 class="text-sm font-bold text-ink-950">Configuration areas</h3>
         <p class="text-sm text-ink-500 mt-0.5">Settings that must be completed during school onboarding.</p>
       </div>
       <div class="table-wrap">
@@ -93,7 +93,7 @@ function render() {
 
     <div class="card mt-4">
       <div class="px-5 sm:px-6 py-4 border-b border-surface-border">
-        <h3 class="text-base font-semibold text-ink-950">Role access summary</h3>
+        <h3 class="text-sm font-bold text-ink-950">Role access summary</h3>
         <p class="text-sm text-ink-500 mt-0.5">UI guidance only. The API must enforce these permissions.</p>
       </div>
       <div class="table-wrap">

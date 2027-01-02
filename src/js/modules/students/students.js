@@ -1,4 +1,4 @@
-﻿import { bootAdminPage } from "../../utils/page.js";
+import { bootAdminPage } from "../../utils/page.js";
 import { initIcons } from "../../utils/icons.js";
 import { renderPageHeader } from "../../components/page-header.js";
 import { renderStatCards } from "../../components/stat-card.js";
@@ -88,12 +88,10 @@ function renderTable() {
   }
 
   tbody.innerHTML = rows.map((student) => {
-    const initials = student.name.split(" ").map((part) => part[0]).slice(0, 2).join("");
     return `
       <tr>
         <td>
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center text-[11px] font-semibold flex-shrink-0">${escapeHtml(initials)}</div>
             <div>
               <p class="font-medium text-ink-900 leading-tight">${escapeHtml(student.name)}</p>
               <p class="text-xs text-ink-400 mt-0.5">${student.gender === "F" ? "Female" : "Male"} · ${escapeHtml(student.stream)}</p>
